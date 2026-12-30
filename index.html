@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Data Café</title>
+<meta name="claude:search" content="An animated beginner course on data analysis with four tabs: SQL, machine learning models, model and business metrics, and data cleaning with Pandas. Learners play or step through animations set in a small café, read analogies, take a quiz, and use a clickable revision sheet and glossary. Cheerful yellow look with light and dark modes. Also a visual explainer, interactive lesson or teaching site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1326);--ink:light-dark(#2a1738,#f6effc);--soft:light-dark(#65547a,#bfaed0);--line:light-dark(#d9cfe4,#4a3a5e);
+--panel:light-dark(#f7f2fc,#261b35);--cell:light-dark(#ffffff,#312443);--hero:light-dark(#ffcf3f,#3b2456);--sun:light-dark(#ffeeb0,#4a3a14);
+--a:light-dark(#e0700f,#ffa04d);--a2:light-dark(#ffe0c2,#6b3a12);--b:light-dark(#0b8080,#4fd0cb);--b2:light-dark(#c9efec,#125252);
+--c:light-dark(#c99400,#ffd45c);--c2:light-dark(#fff0b3,#66500f);--d:light-dark(#8346bd,#c79af0);--d2:light-dark(#ead9f9,#523075);
+--good:light-dark(#2b8a3e,#74d487);--good2:light-dark(#d3f3d8,#1f5a2c);--bad:light-dark(#cf2440,#ff8397);--bad2:light-dark(#ffd9de,#6d1f2f);
+--head:light-dark(#2a1738,#0f0917)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.tabs a,summary{font-family:"Baloo 2",ui-rounded,Nunito,system-ui,sans-serif}
+h1{font-size:clamp(38px,5.4vw,60px);line-height:1.02;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 14px;font-weight:700;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch;text-wrap:pretty}a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.hero{background:var(--hero);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:end;padding-top:36px}
+.hero div div{padding-bottom:44px;align-self:center}
+.hero svg{display:block;width:100%;height:auto}
+.hero p{font-size:19px;max-width:46ch}
+.steam{animation:st 3.4s ease-in-out infinite}.steam:nth-of-type(2n){animation-delay:-1.4s}
+@keyframes st{0%,100%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-5px);opacity:.95}}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;gap:12px;align-items:center;padding-block:10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;flex:1;scrollbar-width:none;padding:3px}
+.tabs a{flex:none;text-decoration:none;font-weight:700;padding:9px 18px;border-radius:99px;min-height:44px;background:var(--panel)}
+.tabs a[aria-selected=true]{background:var(--k);color:#fff}
+.btn{border:0;border-radius:99px;min-height:44px;padding:8px 18px;background:var(--panel);font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover:not(:disabled){background:var(--c2)}.btn:disabled{opacity:.4;cursor:default}
+.btn.main{background:var(--k,#0b7a7a);color:#fff;min-width:122px}.btn.main:hover:not(:disabled){background:var(--k);filter:brightness(1.12)}
+.sql{--k:#0b7575}.ml{--k:#b84a08}.metrics{--k:#7a3fb0}.pandas{--k:#b3245f}
+.intro{background:var(--k);color:#fff;padding-block:34px}
+.intro p{font-size:19px;margin:0}
+.cols{display:grid;grid-template-columns:236px minmax(0,1fr);gap:48px;padding-top:36px}
+.idx{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 104px);overflow:auto;padding:4px}
+.idx ol{list-style:none;margin:0;padding:0}
+.idx a{display:block;text-decoration:none;padding:8px 14px;border-radius:12px;font-weight:700;font-size:16px;line-height:1.3}
+.idx a:hover{background:var(--panel)}.idx a.on{background:var(--sun)}
+.idx .end{border-top:2px solid var(--line);margin-top:8px;padding-top:8px}
+section.top{padding-bottom:64px;margin-bottom:52px;border-bottom:2px dashed var(--line)}
+.like{background:var(--sun);border-radius:22px 22px 22px 4px;padding:18px 22px;margin:0 0 22px;font-size:18px}
+.like p{margin:0;max-width:72ch}
+figure{margin:0 0 24px;background:var(--panel);border-radius:22px;padding:16px}
+.fh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.vs{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.vs button{border:2px solid var(--line);background:var(--cell);border-radius:99px;min-height:44px;padding:4px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.vs button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.stage{overflow-x:auto;background:var(--cell);border-radius:14px}
+.stage svg{display:block;width:100%;height:auto;min-width:600px}
+.swipe{display:none;font-size:14px;color:var(--soft);margin:6px 2px 0}
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start;padding:14px 4px 10px}
+.cap{min-height:5em;margin:0;font-size:18px;line-height:1.5;font-weight:600}
+pre{margin:0;overflow-x:auto;background:var(--head);color:#f3e9fb;border-radius:12px;padding:10px 0;font:14.5px/1.6 ui-monospace,Menlo,Consolas,monospace;max-width:440px}
+pre span{display:block;padding:0 16px;white-space:pre;min-width:max-content}
+pre span.on{background:#ffcf3f;color:#2a1738;font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .btn{background:var(--cell)}.ctl .btn.main{background:var(--k)}
+.ctl input{flex:1 1 130px;accent-color:var(--k);height:44px;margin:0}
+.ctl select{height:44px;border:2px solid var(--line);border-radius:99px;background:var(--cell);padding:0 12px;font-size:16px;font-weight:700}
+.n{font-weight:700;font-size:15px;min-width:86px;text-align:center;font-variant-numeric:tabular-nums}
+figure.big{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;display:flex;flex-direction:column;padding:16px max(3vw,16px)}
+figure.big .stage{flex:1;display:flex;min-height:0}figure.big .stage svg{height:100%}
+figure.big .cap{font-size:clamp(18px,2vw,26px)}
+body.lock{overflow:hidden}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-bottom:26px}
+.three p{margin:0;font-size:16px}
+.three .oops h3{color:var(--bad)}
+.ask{border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.ask .q{font-weight:800;font-size:18px;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--cell);border-radius:12px;padding:10px 16px;min-height:46px;cursor:pointer;font-weight:600;font-size:16px}
+.opts button:hover:not(:disabled){border-color:var(--ink)}.opts button:disabled{cursor:default}
+.opts .yes{background:var(--good2);border-color:var(--good)}.opts .no{background:var(--bad2);border-color:var(--bad)}
+.fb{margin:12px 0 0}
+.quiz{background:var(--panel);border-radius:22px;padding:24px;min-height:330px}
+.quiz .ask{border:0;padding:0}.quiz .meter{height:10px;border-radius:9px;background:var(--line);margin-bottom:18px;overflow:hidden}
+.quiz .meter i{display:block;height:100%;background:var(--k);transition:width .3s}
+.quiz .foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.score{font:800 64px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;margin:0 0 8px}
+.rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.rev a{text-decoration:none;background:var(--panel);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;border:2px solid transparent}
+.rev a:hover{border-color:var(--ink)}.rev p{margin:0;font-size:16px;flex:1}.rev span{font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.find{width:100%;max-width:420px;height:48px;border-radius:99px;border:2px solid var(--line);background:var(--cell);padding:0 20px;font-size:16px;margin-bottom:12px}
+dl{margin:0;columns:2;column-gap:40px}
+dl div{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+dt a{font-weight:800;text-underline-offset:3px}dd{margin:0;font-size:16px}
+#back{position:fixed;right:16px;bottom:18px;z-index:30;background:var(--ink);color:var(--bg);box-shadow:0 4px 0 light-dark(#0003,#0008)}
+.pick{background:var(--panel);border-radius:22px;padding:20px 22px;margin-bottom:24px}
+.pick .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:10px 0}
+.pick .res{background:var(--good2);border-radius:14px;padding:14px 18px;margin:10px 0}.pick .res p{margin:0}
+footer{background:var(--hero);padding-block:26px;margin-top:40px}footer p{margin:0;font-size:16px}
+/* stage nodes */
+.stage text{font:700 14px Nunito,ui-rounded,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.stage rect,.stage circle,.stage line,.stage polyline{stroke-width:1.5;transition:fill .35s,stroke .35s}
+.stage .s text,.stage text.s{text-anchor:start}
+.stage .cell>rect{fill:var(--cell);stroke:var(--line)}.stage .head>rect{fill:var(--head);stroke:var(--head)}.stage .head text{fill:#fff;font-size:13px}
+.stage .a>rect,.stage .a>circle{fill:var(--a2);stroke:var(--a)}.stage .b>rect,.stage .b>circle{fill:var(--b2);stroke:var(--b)}
+.stage .c>rect,.stage .c>circle{fill:var(--c2);stroke:var(--c)}.stage .d>rect,.stage .d>circle{fill:var(--d2);stroke:var(--d)}
+.stage .good>rect,.stage .good>circle{fill:var(--good2);stroke:var(--good)}.stage .bad>rect,.stage .bad>circle{fill:var(--bad2);stroke:var(--bad)}
+.stage .grey>rect,.stage .grey>circle{fill:var(--panel);stroke:var(--soft)}
+.stage .nul>rect{fill:var(--bad2);stroke:var(--bad);stroke-dasharray:4 3}.stage .nul text{fill:var(--bad)}
+.stage .bin>rect{fill:var(--panel);stroke:var(--line);stroke-dasharray:6 4}
+.stage .hot>rect,.stage .hot>circle{stroke:var(--ink);stroke-width:3.5}
+.stage .frame>rect{fill:none;stroke:var(--ink);stroke-width:3.5}
+.stage .zone>rect{fill:var(--c2);stroke:none;opacity:.6}
+.stage .fa>rect{fill:var(--a);stroke:none}.stage .fb>rect{fill:var(--b);stroke:none}.stage .fc>rect{fill:var(--c);stroke:none}.stage .fd>rect{fill:var(--d);stroke:none}.stage .fbad>rect{fill:var(--bad);stroke:none}.stage .fgood>rect{fill:var(--good);stroke:none}
+.stage .fa text,.stage .fb text,.stage .fc text,.stage .fd text,.stage .fbad text,.stage .fgood text{fill:light-dark(#fff,#1b1326)}.stage .fc text{fill:#2a1738}
+.stage line,.stage polyline{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stage .ax{stroke:var(--soft)}.stage .thick{stroke-width:4;stroke:var(--b)}.stage .miss{stroke:var(--bad);stroke-width:2.5;stroke-dasharray:4 4}.stage .link{stroke-width:3;stroke:var(--good)}.stage .dash{stroke-dasharray:6 5}
+.stage text.soft{fill:var(--soft)}.stage text.badt{fill:var(--bad)}.stage text.goodt{fill:var(--good)}.stage text.xl{font-size:22px;font-weight:800}.stage text.lg{font-size:17px;font-weight:800}.stage text.sm{font-size:13px}
+@media(min-width:761px){figure:not(.big) .stage svg{max-height:max(300px,calc(100vh - 350px))}}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr);gap:20px}.idx{position:static;max-height:none;background:var(--panel);border-radius:18px;padding:12px}.idx ol{columns:2}.idx a{padding:9px 10px}}
+@media(max-width:760px){.three,.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero div div{padding-bottom:0}.say{grid-template-columns:minmax(0,1fr)}pre{max-width:none}dl{columns:1}.cap{min-height:6em}figure{padding:12px}}
+@media(max-width:640px){.swipe{display:block}.ctl input{order:9;flex-basis:100%}.quiz{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div><h1>The Data Café</h1>
+<p>Learn how data analysis works by watching it happen in one small café. Follow its orders, its customers and its mistakes. You won't need any formulas.</p>
+<p>Press <b>Play all</b> to watch an animation, or <b>Next</b> to go one step at a time.</p></div>
+<svg viewBox="0 0 640 340" role="img" aria-label="A café with a striped awning. Coffee cups in the window stand at rising heights like a bar chart.">
+<defs><pattern id="aw" width="64" height="70" patternUnits="userSpaceOnUse" x="70" y="64"><path fill="#fff" d="M0 0h32v52a16 16 0 0 1-32 0z"/><path fill="#0b8080" d="M32 0h32v52a16 16 0 0 1-32 0z"/></pattern></defs>
+<circle cx="560" cy="66" r="42" fill="#fff" opacity=".55"/>
+<path fill="#2a1738" opacity=".14" d="M0 312h640v28H0z"/>
+<path fill="#e8552d" d="M70 60h500v254H70z"/><path fill="#c9431f" d="M534 60h36v254h-36z"/>
+<path fill="#2a1738" d="M56 44h528v20H56z"/>
+<rect x="190" y="4" width="260" height="48" rx="12" fill="#2a1738"/><text x="320" y="36" text-anchor="middle" fill="#ffcf3f" font-family="'Baloo 2',ui-rounded,system-ui" font-weight="800" font-size="26">Rows &amp; Roast</text>
+<rect x="98" y="110" width="312" height="156" rx="8" fill="#2a1738"/><rect x="106" y="118" width="296" height="140" rx="4" fill="#ffe9a8"/>
+<path fill="#fff" opacity=".45" d="M130 118h46l-60 140h-10v-84z"/>
+<path fill="#8a4b22" d="M106 246h296v12H106z"/>
+<g fill="#0b8080"><path d="M132 220h44v26h-44z"/><path d="M200 200h44v46h-44z" fill="#8346bd"/><path d="M268 178h44v68h-44z" fill="#e0700f"/><path d="M336 158h44v88h-44z" fill="#cf2440"/></g>
+<g fill="#fff" stroke="#2a1738" stroke-width="2.5"><path d="M138 200h32v12a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8z"/><path d="M206 180h32v12a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8z"/><path d="M274 158h32v12a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8z"/><path d="M342 138h32v12a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8z"/></g>
+<g fill="none" stroke="#2a1738" stroke-width="3" stroke-linecap="round"><path class="steam" d="M154 192q-5-6 0-12"/><path class="steam" d="M222 172q-5-6 0-12"/><path class="steam" d="M290 150q-5-6 0-12"/></g>
+<rect x="438" y="116" width="86" height="198" rx="8" fill="#2a1738"/><rect x="446" y="124" width="70" height="190" rx="4" fill="#0b8080"/><rect x="455" y="146" width="52" height="66" rx="4" fill="#ffe9a8"/><circle cx="506" cy="232" r="5" fill="#ffcf3f"/>
+<rect x="457" y="164" width="48" height="24" rx="4" fill="#fff"/><text x="481" y="181" text-anchor="middle" font-family="Nunito,system-ui" font-weight="800" font-size="14" fill="#2a1738">Open</text>
+<path fill="url(#aw)" d="M70 64h500v70H70z"/>
+<path fill="#c9431f" d="M98 270h312v12H98z"/>
+<g><path fill="#8a4b22" d="M20 270h40l-6 44H26z"/><path fill="#2b8a3e" d="M40 272c-34-8-34-40-18-50 0 14 8 22 14 30-4-22-2-44 8-56 8 16 8 36 2 56 8-10 14-18 26-22 2 22-8 38-32 42z"/></g>
+</svg></div></header>
+<nav class="bar" aria-label="Topics"><div class="wrap"><div class="tabs" role="tablist"></div><button class="btn" id="theme" type="button">Dark mode</button></div></nav>
+<main></main>
+<footer><div class="wrap"><p>Rows &amp; Roast, its customers and all its numbers are made up for teaching.</p></div></footer>
+<button class="btn" id="back" type="button" hidden>Back to where I was</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9a86ad"/></marker></defs></svg>
+<script>
+{
+'use strict';
+/* ---------- drawing helpers: every frame is a list of shapes with stable ids ---------- */
+const B=(id,x,y,w,h,t='',c='cell',o)=>({k:'b',id,x,y,w,h,t,c,...o});
+const T=(id,x,y,t,c='',o)=>({k:'t',id,x,y,t,c,...o});
+const C=(id,x,y,r,c='a',t='',o)=>({k:'c',id,x,y,r,t,c,...o});
+const L=(id,x,y,x2,y2,c='',o)=>({k:'l',id,x,y,x2,y2,c,...o});
+const Y=(id,pts,c='',o)=>({k:'y',id,pts,c,...o});
+const R=(id,x,y,ws,vs,c='cell',o)=>{let X=x;return vs.map((v,i)=>{const n=B(id+'_'+i,X,y,ws[i],28,v,Array.isArray(c)?c[i]:c,o);X+=ws[i];return n})};
+const F=(cap,nodes,hl=[])=>({cap,nodes:nodes.flat(Infinity).filter(Boolean),hl:[hl].flat()});
+const sum=a=>a.reduce((s,v)=>s+v,0);
+/* ---------- the café's data ---------- */
+const O=[[1,'Asha','Coffee',120],[2,'Ravi','Cake',240],[3,'Asha','Tea',60],[4,'Meera','Coffee',180],[5,'Ravi','Tea',40],[6,'Meera','Cake',160]];
+const G=['Coffee','Tea','Cake'],gc={Coffee:'a',Tea:'b',Cake:'d'};
+const inG=g=>O.map((o,i)=>i).filter(i=>O[i][2]===g);
+const TABS=[];
+/* ================= SQL ================= */
+const AGG={
+ SUM:{say:v=>v.length?v.join(' + ')+(v.length>1?' = '+sum(v):''):'0',fin:sum,word:'total'},
+ COUNT:{say:v=>'rows counted: '+v.length,fin:v=>v.length,word:'row count'},
+ AVG:{say:v=>v.length?`${sum(v)} ÷ ${v.length} = ${sum(v)/v.length}`:'–',fin:v=>sum(v)/v.length,word:'average'},
+ MAX:{say:v=>v.length?'biggest so far: '+Math.max(...v):'–',fin:v=>Math.max(...v),word:'biggest value'}};
+const bx=g=>186+G.indexOf(g)*170;
+/* placed: rows already in bins; seen: rows already counted */
+function binScene({placed=[],seen=[],cur=-1,colour=true,done=false},A,label){
+ const ws=[28,72,60],n=[R('h',8,30,ws,['id','category','amount'],'head')];
+ G.forEach(g=>{if(placed.length||cur>=0)n.push(T('kl'+g,bx(g)+82,26,g,'lg'),B('k'+g,bx(g),42,164,96,'','bin'))});
+ O.forEach((o,i)=>{const p=placed.includes(i),slot=inG(o[2]).indexOf(i),x=p?bx(o[2])+2:8,y=p?56+slot*34:58+i*30;
+  n.push(R('r'+i,x,y,ws,[o[0],o[2],o[3]],(colour?gc[o[2]]:'cell')+(cur===i?' hot':'')))});
+ if(seen.length&&!done)G.forEach(g=>{const v=inG(g).filter(i=>seen.includes(i)).map(i=>O[i][3]);n.push(B('t'+g,bx(g),150,164,36,A.say(v),v.length?gc[g]:'bin'))});
+ if(done){n.push(T('rl',310,222,'Result: one row per category','lg'),R('rh',210,240,[100,100],['category',label],'head'));
+  G.forEach((g,j)=>n.push(R('z'+g,210,268+j*30,[100,100],[g,A.fin(inG(g).map(i=>O[i][3]))],gc[g],{from:[bx(g),150]})))}
+ return n}
+const sqlGroup=k=>()=>{const A=AGG[k],f=[F('Here are six café orders, all mixed together. We want one answer per category.',binScene({colour:false},A),1),
+ F('SQL reads the <b>category</b> of each row. Same category, same colour. The column you group by decides which bin a row belongs to.',binScene({},A),2)],d=[];
+ O.forEach((o,i)=>{d.push(i);const v=inG(o[2]).filter(j=>d.includes(j)).map(j=>O[j][3]);
+  f.push(F(`Order ${o[0]} is ${o[2]}, so it drops into the ${o[2]} bin. The bin's ${A.word} is updated: <b>${A.say(v)}</b>.`,binScene({placed:[...d],seen:[...d],cur:i},A),[0,2]))});
+ f.push(F(`Each bin is squashed into <b>one row</b>. Six rows went in and three came out. The individual orders are no longer visible.`,binScene({placed:d,seen:d,done:true},A,k),0));return f};
+
+const orderFrames=()=>{const st=['FROM','WHERE','GROUP BY','HAVING','SELECT','ORDER BY'],hl=[1,2,3,4,0,5];
+ const bar=k=>st.map((s,i)=>B('s'+i,10+i*115,12,105,36,s,i===k?'fc':i<k?'good':'grey'));
+ const rows=(f)=>O.map((o,i)=>R('r'+i,...f(o,i),[80,60],[o[2],o[3]],gc[o[2]]+(i===4&&f.k===1?' hot':''),i===4&&f.k>1?{o:0}:{}));
+ const home=(o,i)=>[280,80+i*32];
+ const pile=(o,i)=>[60+G.indexOf(o[2])*215,110+inG(o[2]).indexOf(i)*32];
+ const w=(fn,k)=>{fn=fn.bind(null);fn.k=k;return fn};
+ const tot=(g,x,y,c)=>R('t'+g,x,y,[90,80],[g,{Coffee:300,Tea:60,Cake:400}[g]],c||gc[g]);
+ return[F('You write SELECT first, but SQL does not <i>start</i> there. It works like a kitchen line with six stations. Follow the rows through.',[bar(-1),rows(w(home,0))]),
+ F('<b>FROM</b>: bring the ingredients. The whole orders table comes to the counter.',[bar(0),rows(w(home,0))],hl[0]),
+ F('<b>WHERE</b>: check every single row. The ₹40 tea is not above 50, so it is thrown out before any grouping.',[bar(1),rows(w(home,1)),T('x',455,222,'✕ 40 is not above 50','badt s')],hl[1]),
+ F('<b>GROUP BY</b>: the rows that are left get sorted into piles, one pile per category.',[bar(2),rows(w(pile,2))],hl[2]),
+ F('<b>HAVING</b>: now check whole piles. Tea adds up to only 60, so the entire tea pile is removed.',[bar(3),rows(w(pile,3)),G.map(g=>tot(g,45+G.indexOf(g)*215,190,g==='Tea'?'bad':'good')),T('x2',345,240,'✕ 60 is not above 200','badt')],hl[3]),
+ F('<b>SELECT</b>: only now does SQL prepare the columns you asked for: category and its total.',[bar(4),R('zh',265,90,[90,80],['category','total'],'head'),tot('Coffee',265,118),tot('Cake',265,148)],hl[4]),
+ F('<b>ORDER BY</b>: arrange the plate. The biggest total goes on top. The result is ready to serve.',[bar(5),R('zh',265,90,[90,80],['category','total'],'head'),tot('Cake',265,118),tot('Coffee',265,148)],hl[5])]};
+
+const havingFrames=()=>{const doors=[B('d1',205,40,12,240,'','fb'),T('d1t',211,22,'WHERE door','lg'),B('d2',480,40,12,240,'','fd'),T('d2t',486,22,'HAVING door','lg')];
+ const r=(m)=>O.map((o,i)=>{const ok=o[3]>50;return[R('r'+i,m<2||!ok?20:260+G.indexOf(o[2])*0,m<2||!ok?50+i*38:46+[0,1,3,4,6,7].at([...inG('Coffee'),...inG('Tea'),...inG('Cake')].indexOf(i))*30-(G.indexOf(o[2])>1?30:0),[80,60],[o[2],o[3]],ok?gc[o[2]]:m?'bad':gc[o[2]],m>1&&!ok?{o:.25}:{}),
+  m===1&&T('m'+i,178,64+i*38,ok?'✓':'✕',ok?'goodt lg':'badt lg')]});
+ const tt=(m)=>G.map((g,j)=>{const v={Coffee:300,Tea:60,Cake:400}[g],y=[62,121,196][j],ok=v>200;
+  return B('t'+g,m>1&&ok?530:408,y,m>1&&ok?140:62,30,m>1&&ok?g+' '+v:'= '+v,m?ok?'good':'bad':gc[g],m>1&&!ok?{o:.3}:{})});
+ return[F('There are two doors. WHERE stands <b>before</b> the grouping and HAVING stands <b>after</b> it.',[doors,r(0)]),
+ F('At the first door, WHERE checks <b>one row at a time</b>: is your amount above 50? The ₹40 order fails.',[doors,r(1)],2),
+ F('Rows that passed walk in and form groups.',[doors,r(2)],3),
+ F('Now each group has a total. A total did not exist at the first door, which is why WHERE can never check it.',[doors,r(2),tt(0)],3),
+ F('At the second door, HAVING checks <b>one group at a time</b>: is your total above 200? The tea group fails.',[doors,r(2),tt(1)],4),
+ F('Only Coffee and Cake get through. WHERE removes rows. HAVING removes groups.',[doors,r(2),tt(2)],0)]};
+
+const joinFrames=type=>()=>{const Lf=[[1,'Asha'],[2,'Ravi'],[3,'Meera']],Rt=[[101,1,'Coffee'],[102,1,'Cake'],[103,2,'Tea'],[104,9,'Coffee']];
+ const kl=type==='LEFT'||type==='FULL',kr=type==='RIGHT'||type==='FULL',out=[];
+ const scene=(m={})=>{const n=[T('lt',95,20,'customers (left)','lg'),T('rt',540,20,'orders (right)','lg'),R('lh',20,36,[60,90],['cust_id','name'],'head'),R('rh',430,36,[64,68,88],['order','cust_id','item'],'head')];
+  Lf.forEach((r,i)=>n.push(R('l'+i,20,64+i*32,[60,90],r,(m.l===i?'c hot':'cell'),{o:m.l!=null&&m.l!==i?.45:1})));
+  Rt.forEach((r,i)=>n.push(R('q'+i,430,64+i*32,[64,68,88],r,(m.r||[]).includes(i)?'c hot':'cell',{o:m.r&&!m.r.includes(i)?.45:1})));
+  (m.r||[]).forEach(i=>m.l!=null&&n.push(L('w'+i,174,78+m.l*32,426,78+i*32,'link')));
+  if(m.note)n.push(T('note',300,176,m.note,m.nc||'badt lg'));
+  n.push(T('ot',300,218,type+' JOIN result','lg'),R('oh',200,234,[100,100],['name','item'],'head'));
+  out.forEach((o,i)=>n.push(R('o'+o[2],200,262+i*30,[100,100],o.slice(0,2),[0,1].map(j=>o[j]==='NULL'?'nul':'good'),{from:[o[3],110]})));return n};
+ const f=[F('Two tables share one column: <b>cust_id</b>. That shared column is the meeting point, called the key.',scene(),[1,2])];
+ out.push(['Asha','Coffee','a',300],['Asha','Cake','b',300]);f.push(F('Take Asha, whose id is 1. Two orders carry id 1, so Asha appears <b>twice</b> in the result, once for each order.',scene({l:0,r:[0,1]}),2));
+ out.push(['Ravi','Tea','c',300]);f.push(F('Take Ravi, whose id is 2. One order matches, so one row comes out.',scene({l:1,r:[2]}),2));
+ if(kl)out.push(['Meera','NULL','d',20]);f.push(F(kl?`Meera has never ordered. ${type} JOIN keeps every customer, so Meera stays and the missing item is written as <b>NULL</b>, meaning “nothing here”.`:`Meera has never ordered. ${type} JOIN does not promise to keep unmatched customers, so Meera <b>disappears</b> from the result.`,scene({l:2,r:[],note:kl?'No match, Meera kept':'No match, Meera dropped',nc:kl?'goodt lg':'badt lg'}),1));
+ if(kr)out.push(['NULL','Coffee','e',480]);f.push(F(kr?`Order 104 belongs to customer 9, who is not in our list. ${type} JOIN keeps every order, so the name becomes <b>NULL</b>.`:`Order 104 belongs to customer 9, who is not in our list. ${type} JOIN does not keep unmatched orders, so it is left out.`,scene({r:[3],note:kr?'No customer, order kept':'No customer, order dropped',nc:kr?'goodt lg':'badt lg'}),2));
+ f.push(F({INNER:'INNER JOIN keeps <b>only the pairs</b>. Anyone without a partner on the other side is out.',LEFT:'LEFT JOIN keeps <b>everyone on the left</b>, with or without a partner.',RIGHT:'RIGHT JOIN keeps <b>everyone on the right</b>. It is a LEFT JOIN seen from the other side.',FULL:'FULL JOIN keeps <b>everyone from both sides</b> and marks every gap with NULL.'}[type],scene(),[0,1]));return f};
+
+const fanFrames=()=>{const ord=[['1',300],['2',100]],it=[['1','Coffee'],['1','Cake'],['2','Tea']];
+ const top=(m)=>[T('lt',90,20,'orders','lg'),R('lh',20,36,[60,80],['order','bill'],'head'),ord.map((r,i)=>R('l'+i,20,64+i*30,[60,80],r,i?'b':'a')),
+  T('rt',560,20,'items in each order','lg'),R('rh',490,36,[60,80],['order','item'],'head'),it.map((r,i)=>R('q'+i,490,64+i*30,[60,80],r,i>1?'b':'a')),
+  m&&[L('w0',164,78,486,78,'link'),L('w1',164,78,486,108,'link'),L('w2',164,108,486,138,'link')]];
+ const j=(m)=>[T('jt',325,176,'after the join','lg'),R('jh',220,192,[60,80,80],['order','item','bill'],'head'),it.map((r,i)=>R('j'+i,220,220+i*30,[60,80,80],[r[0],r[1],i>1?100:300],[i>1?'b':'a',i>1?'b':'a',m&&i===1?'bad hot':i>1?'b':'a']))];
+ return[F('The café made ₹400 today: one ₹300 bill and one ₹100 bill. Remember that number.',[top(0),B('tr',250,60,140,50,'True sales: 400','good')]),
+ F('Order 1 has two items, so its row pairs up <b>twice</b>.',[top(1)],[1,2]),
+ F('The join copies the bill for each item. The ₹300 bill is now written on two rows.',[top(1),j(0)],[1,2]),
+ F('SUM adds whatever it sees: 300 + 300 + 100. It has no idea that the second 300 is a copy.',[top(0),j(1),B('to',480,235,190,44,'SUM says 700 ✕','bad')],0),
+ F('The fix is to compare the row count before and after joining. If it grew unexpectedly, sum the bills <b>before</b> you join, or squash the items to one row per order first.',[top(0),B('fx',205,195,300,44,'Total first, then join: 400 ✓','good'),T('fx2',355,262,'2 orders before, 3 rows after: that is your warning','soft')],0)]};
+
+/* the same scene explains window functions and pandas transform */
+const keepFrames=(nm)=>()=>{const w=[72,58],sorted=[0,3,2,4,1,5],tot={Coffee:300,Tea:100,Cake:400};
+ const lab=[T('a',110,20,nm[0],'lg'),T('b',500,20,nm[1],'lg')],hd=[R('ah',40,38,w,['category','amount'],'head'),R('bh',330,38,w,['category','amount'],'head')];
+ const left=m=>m?G.map((g,j)=>R('s'+g,40,66+j*30,w,[g,tot[g]],gc[g])):O.map((o,i)=>R('l'+i,40,66+i*32,w,[o[2],o[3]],gc[o[2]]));
+ const right=(m)=>[O.map((o,i)=>R('r'+i,330,66+(m?sorted.indexOf(i)*32+Math.floor(sorted.indexOf(i)/2)*8:i*32),w,[o[2],o[3]],gc[o[2]])),
+  m>1&&[R('xh',468,38,[84],['group total'],'head'),O.map((o,i)=>R('t'+i,468,66+sorted.indexOf(i)*32+Math.floor(sorted.indexOf(i)/2)*8,[84],[tot[o[2]]],gc[o[2]]))],
+  m>2&&[R('yh',560,38,[84],['share'],'head'),O.map((o,i)=>R('u'+i,560,66+sorted.indexOf(i)*32+Math.floor(sorted.indexOf(i)/2)*8,[84],[Math.round(o[3]/tot[o[2]]*100)+'%'],'c'))]];
+ return[F('The same six orders are on both sides. Both sides want the total per category.',[lab,hd,left(0),right(0)]),
+ F(`<b>${nm[0]}</b> squashes each category into one row. We got the totals but lost the individual orders.`,[lab,hd,left(1),right(0),T('ln',105,190,'6 rows became 3','badt')],nm[2]),
+ F(`<b>${nm[1]}</b> only looks at the rows of the same category together. Nothing is squashed.`,[lab,hd,left(1),right(1)],nm[3]),
+ F('The total is written <b>beside every row</b> of its group. Six rows went in and six rows came out.',[lab,hd,left(1),right(2),T('ln',105,190,'3 rows','soft'),T('rn',560,300,'still 6 rows','goodt')],nm[3]),
+ F('Now each order can be compared with its own group. The first coffee order is 40% of all coffee sales. This is not possible once the rows are gone.',[lab,hd,left(1),right(3)],nm[3])]};
+
+const dayV=[10,20,15,25,35,30],days=['Mon','Tue','Wed','Thu','Fri','Sat'];
+const slideFrames=k=>()=>{const val=i=>k==='run'?sum(dayV.slice(0,i+1)):k==='avg'?sum(dayV.slice(Math.max(0,i-2),i+1))/Math.min(3,i+1):i?dayV[i-1]:'NULL';
+ const nm={run:'running total',avg:'3-day average',lag:'previous day'}[k],mx=k==='run'?140:40;
+ const s=(i)=>{const from=k==='run'?0:k==='avg'?Math.max(0,i-2):Math.max(0,i-1),to=k==='lag'?Math.max(0,i-1):i;
+  return[R('h',14,20,[60,64,112],['day','sales',nm],'head'),dayV.map((v,j)=>{const on=i>=0&&j>=from&&j<=to&&!(k==='lag'&&!i);
+   return[R('r'+j,14,48+j*36,[60,64],[days[j],v],on?'c':'cell'),j<=i&&R('v'+j,138,48+j*36,[112],[val(j)],val(j)==='NULL'?'nul':j===i?'b hot':'b'),
+    L('ax',300,280,690,280,'ax'),T('dl'+j,335+j*62,296,days[j],'soft'),
+    B('b'+j,312+j*62,280-v/mx*220,24,v/mx*220,'',on?'fc':'grey'),j<=i&&val(j)!=='NULL'&&B('m'+j,337+j*62,280-val(j)/mx*220,20,val(j)/mx*220,'','fb')]}),
+   i>=0&&!(k==='lag'&&!i)&&B('win',10,45+from*36,132,(to-from+1)*36-2,'','frame'),B('kb1',330,12,14,14,'','fc'),T('k1',350,19,'sales inside the window','s'),B('kb2',545,12,14,14,'','fb'),T('k2',565,19,nm,'s')]};
+ const f=[F({run:'Think of a piggy bank. Each day adds its coins, and we note how much is inside so far.',avg:'Daily sales jump around. Let us smooth them by looking at three days at a time.',lag:'We want each day to see the day before it, like peeking at the page before.'}[k],s(-1))];
+ dayV.forEach((v,i)=>f.push(F(k==='run'?`${days[i]}: the window stretches from Monday down to ${days[i]}. Total so far: <b>${val(i)}</b>.`:k==='avg'?(i<2?`${days[i]}: only ${i+1} day${i?'s are':' is'} available, so the average uses what it has: <b>${val(i)}</b>.`:`${days[i]}: the window holds ${days[i-2]}, ${days[i-1]} and ${days[i]}. Their average is <b>${val(i)}</b>. The oldest day has dropped out.`):i?`${days[i]} peeks one row up and sees <b>${val(i)}</b>. Sales ${v>val(i)?'went up by':'came down by'} ${Math.abs(v-val(i))}.`:'Monday has no row above it, so the answer is <b>NULL</b>.',s(i),[0,1,2,3])));
+ return f};
+const slideCode={run:['SELECT day, sales,','  SUM(sales) OVER (','    ORDER BY day_no','    ROWS UNBOUNDED PRECEDING)','FROM daily_sales;'],avg:['SELECT day, sales,','  AVG(sales) OVER (','    ORDER BY day_no','    ROWS 2 PRECEDING)','FROM daily_sales;'],lag:['SELECT day, sales,','  LAG(sales) OVER (','    ORDER BY day_no',"  ) AS previous_day",'FROM daily_sales;']};
+
+const rankFrames=()=>{const p=[['Meera',80],['Asha',90],['Kabir',70],['Ravi',80]],ord=[1,0,3,2],V=[[1,1,1],[2,2,2],[3,2,2],[4,4,3]];
+ const s=(sorted,k,hot)=>[R('h',30,24,[90,70],['barista','sales'],'head'),R('h2',210,24,[140,110,140],['ROW_NUMBER','RANK','DENSE_RANK'],'head'),
+  p.map((r,i)=>{const y=52+(sorted?ord.indexOf(i):i)*44;return R('p'+i,30,y+4,[90,70],r,sorted&&r[1]===80?'c':'cell')}),
+  V.slice(0,k).map((v,i)=>R('v'+i,210,56+i*44,[140,110,140],v,['a','b','d'].map(c=>c+(hot===i?' hot':''))))];
+ return[F('Four baristas and their sales. Meera and Ravi are <b>tied</b> at 80. How we treat ties is the whole story here.',s(0,0)),
+ F('First, line everyone up from highest to lowest. No ranking means anything without an order.',s(1,0),[1,2,3]),
+ F('Asha is alone at the top. All three methods agree on 1.',s(1,1,0),[1,2,3]),
+ F('Next comes Meera with 80. Everyone says 2.',s(1,2,1),[1,2,3]),
+ F('Ravi also has 80. ROW_NUMBER refuses to share and says <b>3</b>. RANK and DENSE_RANK are fair and both repeat <b>2</b>.',s(1,3,2),[1,2,3]),
+ F('Kabir is next. RANK says <b>4</b>, because three people are ahead. DENSE_RANK says <b>3</b>, because it never skips a number.',s(1,4,3),[1,2,3]),
+ F('In short: ROW_NUMBER gives <b>unique tickets</b>. RANK is a <b>sports podium</b> with gaps. DENSE_RANK counts <b>price levels</b> without gaps.',s(1,4),[1,2,3])]};
+const topFrames=()=>{const so=[3,0,2,4,1,5],w=[70,80,64];
+ const s=(m)=>[R('h',150,20,w,['name','category','amount'],'head'),O.map((o,i)=>{const p=so.indexOf(i),g=Math.floor(p/2),first=p%2===0,y=m?48+p*34+g*12:48+i*34;
+  return[R('r'+i,150,y,w,[o[1],o[2],o[3]],gc[o[2]],m>2&&!first?{o:.2}:{}),m>1&&R('n'+i,378,y,[60],[first?1:2],m>2&&first?'good hot':'cell',m>2&&!first?{o:.2}:{})]}),m>1&&R('nh',378,20,[60],['rn'],'head')];
+ return[F('A very common question: what is the <b>biggest order in each category</b>?',s(0)),
+ F('PARTITION BY puts a fence around each category. Inside each fence, rows are ordered from biggest to smallest.',s(1),[2,3]),
+ F('ROW_NUMBER counts 1, 2… and <b>starts again at 1</b> inside every fence.',s(2),1),
+ F('Keep only the rows numbered 1. You get the winner of each category, with the full order details.',s(3),6)]};
+
+TABS.push({id:'sql',name:'SQL for analysis',h:'Ask your tables good questions',lead:'SQL is how you ask a table a question. Here you will see where every row goes when you do.',topics:[
+{id:'sql-order',t:'How a query runs',like:'You tell a waiter, “A cheese omelette, please.” The dish is the <b>first thing you say</b>, but the last thing the kitchen finishes. First come the eggs, then the bad ones are removed, then the cooking. SQL works the same way: SELECT is spoken first and served near the end.',
+ h:300,f:orderFrames,code:['SELECT category, SUM(amount)','FROM orders','WHERE amount > 50','GROUP BY category','HAVING SUM(amount) > 200','ORDER BY SUM(amount) DESC;'],
+ why:'Each station can only use what earlier stations made. That is why WHERE cannot see a group total, since no groups exist yet.',use:'Use this order to read any long query, and to work out why a column or a total is “not found”.',oops:'Reading a query from top to bottom as if it ran that way. Start from FROM instead.',
+ rev:'FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. Written first is not the same as run first.',
+ ask:['Which step happens first when a query runs?',['FROM','SELECT','ORDER BY'],'SQL must first know which table to bring before it can filter, group or select anything.']},
+{id:'sql-groupby',t:'GROUP BY',like:'After a party you have a pile of mixed coins. You make one stack of ₹1, one of ₹2 and one of ₹5, then count each stack. You stop caring about individual coins and care about <b>stacks</b>. That is GROUP BY.',
+ h:370,v:{SUM:sqlGroup('SUM'),COUNT:sqlGroup('COUNT'),AVG:sqlGroup('AVG')},code:{SUM:['SELECT category, SUM(amount)','FROM orders','GROUP BY category;'],COUNT:['SELECT category, COUNT(*)','FROM orders','GROUP BY category;'],AVG:['SELECT category, AVG(amount)','FROM orders','GROUP BY category;']},
+ why:'Rows with the same value go to the same bin. An aggregate such as SUM then turns each bin into a single number.',use:'Whenever the question contains “per” or “for each”: sales per city, orders per customer, average bill per day.',oops:'Selecting a column that is neither grouped nor aggregated. If a bin holds Asha and Meera, which name should its one row show? SQL cannot decide.',
+ rev:'Same value, same bin. Each bin becomes one row. Look for the word “per” in the question.',
+ ask:['A table has 1,000 orders from 5 cities. You GROUP BY city. How many rows come out?',['5','1,000','200'],'You get one row for each different city, however many orders each city has.']},
+{id:'sql-having',t:'WHERE and HAVING',like:'At a dance competition, a guard at the gate checks <b>each person’s</b> ticket. Later, a judge looks at <b>whole teams</b> and removes the weak ones. The guard cannot judge a team, because teams have not formed at the gate. WHERE is the guard and HAVING is the judge.',
+ h:300,f:havingFrames,code:['SELECT category, SUM(amount)','FROM orders','WHERE amount > 50','GROUP BY category','HAVING SUM(amount) > 200;'],
+ why:'They stand at different points of the line. WHERE runs before the groups are made and HAVING runs after.',use:'WHERE for facts about one row, such as amount or date. HAVING for facts about a group, such as total, count or average.',oops:'Writing WHERE SUM(amount) > 200. It gives an error, because no sum exists at that point.',
+ rev:'WHERE filters rows before grouping. HAVING filters groups after grouping.',
+ ask:['You want customers who placed more than 3 orders. Where does that condition go?',['HAVING','WHERE','ORDER BY'],'“More than 3 orders” is a fact about a customer’s whole group of rows, so it needs HAVING.']},
+{id:'sql-joins',t:'Joins',like:'You have a guest list and a pile of gifts with names on them. Matching each gift to its guest is a join. The <b>type of join</b> only answers one question: what do you do with guests who brought no gift, and gifts with no guest?',
+ h:420,v:{INNER:joinFrames('INNER'),LEFT:joinFrames('LEFT'),RIGHT:joinFrames('RIGHT'),FULL:joinFrames('FULL')},code:Object.fromEntries(['INNER','LEFT','RIGHT','FULL'].map(t=>[t,['SELECT c.name, o.item','FROM customers c',`${t} JOIN orders o`,'  ON c.cust_id = o.cust_id;']])),
+ why:'Data is stored in separate tables so that nothing is written twice. The key column lets SQL put the pieces back together when needed.',use:'INNER when you want only complete pairs. LEFT when nobody on your main list may go missing, such as “all customers, even those with no orders”.',oops:'Using LEFT JOIN and then filtering the right table in WHERE. The NULL rows fail that filter, so your LEFT JOIN quietly behaves like an INNER JOIN.',
+ rev:'INNER keeps pairs. LEFT keeps all of the left. RIGHT keeps all of the right. FULL keeps everyone. Gaps become NULL.',
+ ask:['You need a list of all customers, including those who never ordered. Customers is the left table. Which join?',['LEFT JOIN','INNER JOIN','RIGHT JOIN'],'LEFT JOIN keeps every customer. Those without orders show NULL on the order side.']},
+{id:'sql-fanout',t:'The double-counting trap',like:'Two friends share one ₹300 bill. You ask each of them, “How much was the bill?” Both say 300. If you add the answers you get 600, though the café earned only 300. Joins can make your data <b>repeat itself</b> in the same way.',
+ h:320,f:fanFrames,code:['SELECT SUM(o.bill)','FROM orders o','JOIN items i ON i.order_no = o.order_no;'],
+ why:'A join makes one row for every matching pair. If one order matches many items, everything about that order is copied many times.',use:'Do this check every time you add up numbers after a join. Count the rows before and after.',oops:'Fixing it with SUM(DISTINCT bill). If two different orders are both ₹300, one of them will wrongly vanish.',
+ rev:'One-to-many joins copy rows, and SUM counts the copies. Compare the row count before and after.',
+ ask:['After a join, your row count grew from 100 to 250. What should you suspect?',['Some rows matched many times, so totals may be too high','The join deleted some rows','The database is slow'],'Extra rows mean one-to-many matches. Any SUM of a copied column would be too high.']},
+{id:'sql-window',t:'Window functions',like:'GROUP BY is like a teacher announcing, “Class average: 70,” and sending everyone home. A window function writes the class average <b>on each student’s own report card</b>, right next to their marks. Everyone stays, and everyone can compare.',
+ h:330,f:keepFrames(['GROUP BY','Window function',[],[1,2]]),code:['SELECT category, amount,','  SUM(amount) OVER (','    PARTITION BY category) AS group_total','FROM orders;'],
+ why:'OVER means “look at related rows, but don’t squash them”. PARTITION BY says which rows count as related.',use:'When each row must be compared with its group: share of total, difference from average, rank within a team.',oops:'Filtering on a window result in WHERE. Window functions run after WHERE, so wrap the query in a CTE or subquery and filter outside it.',
+ rev:'GROUP BY squashes rows. A window function keeps every row and writes the group’s answer beside it.',
+ ask:['A table has 500 rows. You add a SUM(...) OVER (PARTITION BY city) column. How many rows do you get?',['500','One per city','1'],'A window function adds a column. It never removes rows.']},
+{id:'sql-running',t:'Running totals and moving windows',like:'Look out of a moving train. The window frame stays the same size, but the view inside it keeps changing. A <b>moving average</b> does this over your rows. A <b>running total</b> is a window whose top edge is nailed down while the bottom edge keeps moving.',
+ h:315,v:{'Running total':slideFrames('run'),'Moving average':slideFrames('avg'),'LAG: previous row':slideFrames('lag')},code:{'Running total':slideCode.run,'Moving average':slideCode.avg,'LAG: previous row':slideCode.lag},
+ why:'ORDER BY tells SQL what “before” means. The ROWS part tells it how far back each row may look.',use:'Sales so far this month, a smoother trend line, or today compared with yesterday.',oops:'Leaving out the ROWS part when dates repeat. By default, tied rows are added together, so the running total jumps.',
+ rev:'ORDER BY sets the direction. ROWS sets how far back you look. LAG peeks one row up.',
+ ask:['Why does a 3-day moving average look smoother than daily sales?',['One odd day is balanced by the two days next to it','It deletes the odd days','It adds new sales'],'Each point mixes three days, so a single spike has less influence.']},
+{id:'sql-rank',t:'Ranking',like:'Two runners cross the line together in second place. Does the next runner come <b>third or fourth</b>? Sports usually says fourth. A price list with “second cheapest price” would say third. SQL gives you a function for each way of thinking.',
+ h:300,v:{'Three ways to rank':rankFrames,'Best in each group':topFrames},code:{'Three ways to rank':['SELECT barista, sales,','  ROW_NUMBER() OVER (ORDER BY sales DESC),','  RANK()       OVER (ORDER BY sales DESC),','  DENSE_RANK() OVER (ORDER BY sales DESC)','FROM staff;'],'Best in each group':['WITH t AS (SELECT *, ROW_NUMBER()','  OVER (','    PARTITION BY category','    ORDER BY amount DESC) AS rn','  FROM orders)','SELECT * FROM t','WHERE rn = 1;']},
+ why:'The three functions agree until there is a tie. The only difference is whether they share a number, and whether they skip one afterwards.',use:'ROW_NUMBER to pick exactly one row, RANK for competitions, DENSE_RANK for “the second highest value”.',oops:'Using ROW_NUMBER for prizes. Tied people get different numbers, and which one wins can change on every run.',
+ rev:'For a tie at 2: ROW_NUMBER gives 2, 3, 4. RANK gives 2, 2, 4. DENSE_RANK gives 2, 2, 3.',
+ ask:['Scores are 90, 80, 80, 70. What does RANK give the last person?',['4','3','2'],'Three people are ahead, so RANK says 4. DENSE_RANK would say 3.']}],
+quiz:[['You want the average bill <b>per city</b>. What do you need?',['GROUP BY city','ORDER BY city','WHERE city'],'“Per” is the signal for grouping.','sql-groupby'],
+['Why does WHERE SUM(amount) > 200 fail?',['WHERE runs before groups and totals exist','SUM only works on text','WHERE can only be used once'],'WHERE checks single rows. Totals appear later, so use HAVING.','sql-having'],
+['An INNER JOIN of customers and orders lost some customers. Why?',['They have no matching orders','They were duplicates','Their names were too long'],'INNER keeps only the pairs. Use LEFT JOIN to keep every customer.','sql-joins'],
+['What does NULL mean after a LEFT JOIN?',['No matching row was found on the right side','The value is zero','The query failed'],'NULL means “nothing here”. It is different from zero.','sql-joins'],
+['Total sales doubled right after you joined a second table. What is the first thing to check?',['Whether the join copied rows','Whether sales really doubled','Whether the table is sorted'],'Compare the row count before and after the join.','sql-fanout'],
+['You want each order shown beside its category total. Which tool?',['A window function','GROUP BY alone','HAVING'],'A window function adds the total and still keeps every order.','sql-window'],
+['Which function helps you compare today’s sales with yesterday’s?',['LAG','DENSE_RANK','COUNT'],'LAG looks one row up, in the order you choose.','sql-running'],
+['You need exactly one latest order per customer. Which is safest?',['ROW_NUMBER, then keep rn = 1','RANK, then keep rank = 1','DENSE_RANK, then keep rank = 1'],'With a tie, RANK and DENSE_RANK may keep two rows. ROW_NUMBER always gives a single number 1.','sql-rank'],
+['Which list shows the order in which SQL runs?',['FROM, WHERE, GROUP BY, HAVING, SELECT','SELECT, FROM, WHERE, GROUP BY, HAVING','WHERE, FROM, SELECT, HAVING, GROUP BY'],'SQL brings the table first, filters rows, forms groups, filters groups, and only then selects.','sql-order']],
+gloss:[['Aggregate function','Turns many values into one, such as SUM, COUNT, AVG or MAX.','sql-groupby'],['CTE','A named temporary result written with WITH, used by the query below it.','sql-rank'],['DENSE_RANK','Ranking where ties share a number and no number is skipped.','sql-rank'],['Fan-out','Rows multiplying because one row matches many in a join.','sql-fanout'],['GROUP BY','Puts rows with the same value into one bin and returns one row per bin.','sql-groupby'],['HAVING','A filter on groups, applied after grouping.','sql-having'],['INNER JOIN','Keeps only rows that have a match on both sides.','sql-joins'],['Key','The shared column that two tables use to find each other.','sql-joins'],['LAG','Fetches a value from an earlier row.','sql-running'],['LEFT JOIN','Keeps every row of the left table, matched or not.','sql-joins'],['Moving average','The average of the last few rows, recalculated at each row.','sql-running'],['NULL','A marker for “no value here”. It is not zero and not blank text.','sql-joins'],['OVER','Turns a function into a window function.','sql-window'],['PARTITION BY','Splits rows into groups for a window function without squashing them.','sql-window'],['RANK','Ranking where ties share a number and the next number is skipped.','sql-rank'],['ROW_NUMBER','A unique number for every row, even for ties.','sql-rank'],['Running total','The sum of everything up to the current row.','sql-running'],['WHERE','A filter on single rows, applied before grouping.','sql-having']]});
+/* ================= ML ================= */
+const sup=[[90,220],[130,170],[160,240],[190,190],[120,120],[220,250],[330,90],[370,140],[410,70],[440,150],[390,200],[470,100]];
+const plot=(xl,yl,x2=520)=>[L('ax',50,280,x2,280,'ax'),L('ay',50,280,50,30,'ax'),T('xl',(50+x2)/2,300,xl,'soft'),T('yl',58,18,yl,'soft s')];
+const supFrames=()=>{const p=plot('visits per month →','↑ spend per visit'),d=(lab)=>sup.map((q,i)=>C('p'+i,q[0],q[1],13,lab?i>5?'b':'a':'grey',lab?i>5?'✓':'✕':'')),
+ key=[C('k1',560,60,11,'b','✓'),T('k1t',578,60,'came back','s'),C('k2',560,92,11,'a','✕'),T('k2t',578,92,'did not','s')];
+ return[F('Each dot is a past customer. In <b>supervised</b> learning we already know what happened to each one.',[p,d(1),key]),
+ F('Those known answers are called <b>labels</b>. They work like the answer key at the back of a textbook.',[p,d(1),key,B('kb',540,130,140,54,'Labels =\nanswer key','c')]),
+ F('The model studies the answers and finds a border that separates the two kinds.',[p,d(1),key,L('bd',250,40,310,275,'thick')]),
+ F('A new customer walks in. Nobody knows the answer yet.',[p,d(1),key,L('bd',250,40,310,275,'thick'),C('new',350,170,16,'c hot','?')]),
+ F('The new dot falls on the ✓ side, so the model predicts: <b>will come back</b>.',[p,d(1),key,L('bd',250,40,310,275,'thick'),C('new',350,170,16,'good hot','✓'),B('kb',540,130,140,54,'Prediction:\ncomes back','good')])]};
+const unsFrames=()=>{const p=plot('visits per month →','↑ spend per visit'),d=m=>sup.map((q,i)=>C('p'+i,q[0],q[1],13,m?i>5?'d':'c':'grey'));
+ return[F('Here are the same customers, but <b>nobody gives us answers</b>. There is no ✓ and no ✕.',[p,d(0)]),
+ F('The model can only ask: who is <b>close to</b> whom? It notices two crowds with a gap between them.',[p,d(0),B('g1',68,98,180,176,'','bin'),B('g2',310,48,184,176,'','bin'),d(0)].flat()),
+ F('It colours the two crowds. It calls them just “group 1” and “group 2”, because it does not know what they mean.',[p,d(1),T('n1',155,90,'group 1','lg'),T('n2',400,38,'group 2','lg')]),
+ F('<b>You</b> give the meaning: “rare, small spenders” and “loyal regulars”. The machine finds groups and people name them.',[p,d(1),T('n1',155,90,'rare, small spenders','lg'),T('n2',400,38,'loyal regulars','lg')])]};
+
+const rp=[[20,22],[23,30],[26,34],[29,47],[32,50],[35,62],[38,66]];
+const regFrames=()=>{const X=t=>60+(t-16)*14,YY=v=>285-v*2.6,mx=sum(rp.map(p=>p[0]))/7,my=sum(rp.map(p=>p[1]))/7,sl=sum(rp.map(p=>(p[0]-mx)*(p[1]-my)))/sum(rp.map(p=>(p[0]-mx)**2));
+ const ln=s=>t=>my+s*(t-mx),err=s=>sum(rp.map(p=>(p[1]-ln(s)(p[0]))**2)),e0=err(0);
+ const ax=[L('ax',60,285,500,285,'ax'),L('ay',60,285,60,20,'ax'),T('xl',280,316,'temperature (°C) →','soft'),T('yl',68,14,'↑ cold drinks sold','soft s'),[20,30,40].map(t=>T('x'+t,X(t),297,t,'soft sm'))];
+ const pts=rp.map((p,i)=>C('p'+i,X(p[0]),YY(p[1]),9,'a'));
+ const s=(k,miss=1,to=42)=>[ax,L('ln',X(18),YY(ln(k)(18)),X(to),YY(ln(k)(to)),'thick'),miss&&rp.map((p,i)=>L('m'+i,X(p[0]),YY(p[1]),X(p[0]),YY(ln(k)(p[0])),'miss')),pts,miss&&[T('mt',600,40,'Total miss','lg'),B('mb',570,280-Math.max(4,err(k)/e0*220),60,Math.max(4,err(k)/e0*220),'',err(k)<60?'fgood':'fbad')]];
+ const v=Math.round(ln(sl)(30));
+ return[F('Each dot is one day at the café. On hotter days, more cold drinks were sold. Can one straight line describe this habit?',[ax,pts]),
+ F('Start with a lazy guess: a flat line. It says temperature does not matter.',s(0,0)),
+ F('The red springs show how far each real day is from the line. Every spring is a <b>miss</b>. The bar on the right adds them up, and big misses count extra.',s(0)),
+ F('Tilt the line a little. The springs get shorter and the total miss drops.',s(sl*.5)),
+ F('Keep tilting for as long as the springs keep getting shorter.',s(sl*.8)),
+ F('This is the <b>best fit</b>. Tilt it any further, either way, and the total miss grows again. Finding this spot is what “training” means here.',s(sl)),
+ F(`Now use it. Tomorrow will be 30°C, so go up to the line and read across: about <b>${v} drinks</b>.`,[s(sl,0),L('u',X(30),285,X(30),YY(v),'dash'),L('w',X(30),YY(v),60,YY(v),'dash'),C('nw',X(30),YY(v),11,'good hot'),T('nt',600,150,`30°C → ${v} drinks`,'lg goodt')]),
+ F('Be careful past the last dot. At 50°C the line says “sell even more”, but on such a day nobody may step outside. Trust the line only where you have data.',[s(sl,0),B('zn',X(39),30,500-X(39),255,'','zone'),T('nt',600,150,'No data here:\ndon’t trust it','lg badt')])]};
+
+const treeFrames=()=>{const no=[[10,1],[11,3],[12,5],[13,2],[14,4],[15,6],[16,1.5],[18,1],[19,2],[20.4,1]],ye=[[17.8,4],[18.5,5.4],[19.2,3.2],[20.1,6],[20.6,4],[19.6,4.9]];
+ const X=h=>50+(h-9)*23,YY=s=>275-s*37,ax=[L('ax',50,275,335,275,'ax'),L('ay',50,275,50,30,'ax'),T('xl',190,300,'time of visit →','soft'),T('yl',58,16,'↑ people at the table','soft s')];
+ const pts=[no.map((p,i)=>C('n'+i,X(p[0]),YY(p[1]),10,'a','✕')),ye.map((p,i)=>C('y'+i,X(p[0]),YY(p[1]),10,'b','✓'))];
+ const s1=L('s1',X(17),30,X(17),275,'thick'),s2=L('s2',X(17),YY(2.6),335,YY(2.6),'thick');
+ const root=h=>B('q1',445,30,150,40,'After 5 pm?','c'+(h?' hot':'')),e1=[L('e1',500,70,430,120,'ax'),L('e2',545,70,600,120,'ax'),T('e1t',446,88,'no','soft'),T('e2t',596,88,'yes','soft')],l1=h=>B('l1',375,120,110,40,'✕ No dessert','a'+(h?' hot':''));
+ const q2=h=>B('q2',520,120,165,40,'3 or more people?','c'+(h?' hot':'')),e2=[L('e3',580,160,535,215,'ax'),L('e4',620,160,640,215,'ax'),T('e3t',538,182,'no','soft'),T('e4t',650,182,'yes','soft')],l2=B('l2',480,215,100,40,'✕ No','a'),l3=h=>B('l3',592,215,96,40,'✓ Yes','b'+(h?' hot':''));
+ return[F('Will a table order dessert? ✓ means they did and ✕ means they did not. Right now the picture is a mix.',[ax,pts]),
+ F('The tree tries many yes/no questions and keeps the one that makes the <b>cleanest split</b>. “After 5 pm?” wins.',[ax,s1,pts,root(1)]),
+ F('Everything on the left is ✕. That side is finished, so it becomes a <b>leaf</b> with an answer.',[ax,B('z1',50,30,X(17)-50,245,'','zone'),s1,pts,root(),e1,l1(1)]),
+ F('The right side is still mixed, so the tree asks one more question there: “3 or more people?”',[ax,s1,s2,pts,root(),e1,l1(),q2(1)]),
+ F('Now every box holds only one kind. The tree is ready, and you can read it like a flowchart.',[ax,s1,s2,pts,root(),e1,l1(),q2(),e2,l2,l3()]),
+ F('A family of 4 arrives at 7 pm. After 5 pm? <b>Yes</b>. 3 or more? <b>Yes</b>. Bring the dessert menu!',[ax,s1,s2,pts,C('nw',X(19),YY(4.1),14,'good hot','?'),root(1),e1,l1(),q2(1),e2,l2,l3(1)])]};
+
+const forestFrames=()=>{const v=[1,1,0,1,0],x=i=>80+i*135;const tr=(m)=>v.map((y,i)=>[L('t'+i,x(i),150,x(i),190,'ax',{}),C('c'+i,x(i),115,38,m>1?y?'b':'a':'good',m>1?y?'✓ yes':'✕ no':''),m>0&&B('d'+i,x(i)-58,200,116,48,['rows 1,4,6\ntime, size','rows 2,3,6\nsize, day','rows 1,2,5\nday, weather','rows 3,4,5\ntime, day','rows 2,5,6\nweather, size'][i],'c')]);
+ return[F('One tree can be stubborn: change a few rows and it may grow quite differently. So let us plant <b>many trees</b>.',tr(0)),
+ F('Each tree sees a <b>different random handful</b> of rows and columns, so the trees do not all think alike.',tr(1)),
+ F('A new customer arrives. Every tree gives its own opinion.',tr(2)),
+ F('Count the votes: 3 yes and 2 no. The forest says <b>yes</b>. One tree’s silly mistake is outvoted by the others.',[tr(2),B('vy',150,262,240,34,'✓ ✓ ✓  3 votes: yes','fgood'),B('vn',400,262,160,34,'✕ ✕  2 votes: no','grey')])]};
+
+const fitFrames=()=>{const N=61,tx=[60,130,200,270,340,410,480],tru=x=>70+((x-300)/250)**2*150,no=[-18,20,-22,18,-14,24,-20],ty=tx.map((x,i)=>tru(x)+no[i]);
+ const xs=[...Array(N)].map((_,i)=>60+i*7),line=xs.map(x=>[x,135-(x-60)*.09]),cur=xs.map(x=>[x,tru(x)]),wig=xs.map(x=>{const i=Math.min(5,Math.floor((x-60)/70)),f=(x-60)/70-i;return[x,ty[i]*(1-f)+ty[i+1]*f+Math.sin(Math.PI*f)*(i%2?-1:1)*48]});
+ const nx=[95,165,235,305,375,445],np=nx.map((x,i)=>C('w'+i,x,tru(x)+(i%2?9:-9),9,'d')),pt=tx.map((x,i)=>C('p'+i,x,ty[i],9,'a')),ax=[L('ax',40,280,500,280,'ax'),L('ay',40,280,40,20,'ax')];
+ const sc=(a,b)=>[T('h1',605,40,'On old data','lg'),B('o0',545,58,120,24,'','bin'),B('o1',545,58,a*1.2,24,a>30?a+'%':'','fa'),b!=null&&[T('h2',605,120,'On new data','lg'),B('n0',545,138,120,24,'','bin'),B('n1',545,138,b*1.2,24,b>30?b+'%':'','fd')]];
+ return[F('These dots are past examples. Three students try to learn the pattern in them.',[ax,pt]),
+ F('The first is too lazy: one straight line for everything. It misses the shape. This is <b>underfitting</b>.',[ax,Y('l',line,'thick'),pt,sc(50)]),
+ F('The second sees the general shape and ignores small wobbles. It is not perfect on every dot, and that is fine.',[ax,Y('l',cur,'thick'),pt,sc(85)]),
+ F('The third memorises every dot, even the random wobbles. It scores full marks on old data and looks like a genius.',[ax,Y('l',wig,'thick'),pt,sc(100)]),
+ F('Now <b>new dots</b> arrive. The memoriser misses them badly. This is <b>overfitting</b>: good memory, poor understanding.',[ax,Y('l',wig,'thick'),pt,np,sc(100,45)]),
+ F('The balanced student does well on new dots too. We want a model that is good on data it has <b>never seen</b>.',[ax,Y('l',cur,'thick'),pt,np,sc(85,83)])]};
+
+const kmFrames=K=>()=>{const off=[[0,0],[34,-14],[-30,18],[14,34],[-22,-26],[42,24],[-44,-4]],ce=[[150,85],[330,225],[540,95]],P=ce.flatMap(c=>off.map(o=>[c[0]+o[0],c[1]+o[1]]));
+ let cs=(K===3?[[230,250],[430,260],[420,40]]:[[260,60],[300,270]]).map(c=>[...c]),as=null;const col=['a','b','d'];
+ const dr=()=>[P.map((p,i)=>as&&L('e'+i,p[0],p[1],...cs[as[i]],'ax',{o:.35})),P.map((p,i)=>C('p'+i,p[0],p[1],9,as?col[as[i]]:'grey')),cs.map((c,i)=>B('c'+i,c[0]-15,c[1]-15,30,30,'★',col[i]+' hot'))];
+ const dots=P.map((p,i)=>C('p'+i,p[0],p[1],9,'grey')),f=[F('Customers with no labels. We tell the computer only one thing: “Find me <b>'+K+' groups</b>.”',dots),F(`Drop ${K} stars at random places. Think of them as food trucks looking for a good spot.`,dr())];
+ for(let it=0;it<9;it++){const n=P.map(p=>{const d=cs.map(c=>(c[0]-p[0])**2+(c[1]-p[1])**2);return d.indexOf(Math.min(...d))});
+  if(as&&n.every((v,i)=>v===as[i])){f.push(F(K===3?'Nobody wants to switch any more, so the stars stop. We have 3 natural groups. Now a person looks at each and gives it a name.':'Nobody wants to switch, so it stops. With only 2 stars, two different crowds were forced to share one. The number of groups is <b>your choice</b>, and it matters.',dr()));break}
+  const mv=as?n.filter((v,i)=>v!==as[i]).length:0;as=n;
+  f.push(F(it?`Check again: is another star nearer now? <b>${mv} customer${mv>1?'s':''}</b> switched colour.`:'Every customer picks the <b>nearest star</b> and takes its colour.',dr()));
+  cs=cs.map((c,k)=>{const m=P.filter((_,i)=>as[i]===k);return m.length?[sum(m.map(p=>p[0]))/m.length,sum(m.map(p=>p[1]))/m.length]:c});
+  f.push(F('Each star moves to the <b>middle of its own crowd</b>.',dr()))}
+ return f};
+
+const chooseFrames=()=>{const q=[['How many coffees tomorrow?',0],['Will Asha come back?',1],['What kinds of customers do we have?',2],['Next month’s power bill?',0],['Is this payment a fraud?',1]],bn=[['Regression','the answer is a number','a'],['Classification','the answer is a category','b'],['Clustering','no answers, find groups','d']];
+ const s=k=>[bn.map((b,i)=>[B('b'+i,12+i*230,150,216,150,'','bin'),T('bt'+i,120+i*230,276,b[0],'lg'),T('bs'+i,120+i*230,136,b[1],'soft')]),q.map((x,i)=>{const slot=q.slice(0,i).filter(y=>y[1]===x[1]).length;return i<k?B('q'+i,18+x[1]*230,162+slot*46,204,38,x[0].replace('customers do we have','customers?').replace('??','?'),bn[x[1]][2]+(i===k-1?' hot':''),{fs:13}):B('q'+i,i===k?210:190,i===k?20:20,i===k?280:280,44,x[0],'c',{o:i===k?1:0})})];
+ return[F('The café owner has five questions. Before picking a model, ask: <b>what does the answer look like?</b>',s(0)),
+ F('“How many coffees?” The answer is a <b>number</b>, so it is a regression question.',s(1)),F('“Will Asha come back?” The answer is <b>yes or no</b>, so it is classification. Decision trees fit well here.',s(2)),
+ F('“What kinds of customers do we have?” Nobody has the answers, so we look for <b>groups</b>. This is clustering.',s(3)),F('“Next month’s power bill?” A number again, so regression.',s(4)),F('“Is this fraud?” Yes or no, so classification. The question chose the model type. We never had to guess.',s(5))]};
+
+TABS.push({id:'ml',name:'ML models',h:'Teach a machine from examples',lead:'A model is a machine that learns a habit from past examples and uses it on new ones. Watch each kind learn.',topics:[
+{id:'ml-types',t:'Supervised and unsupervised',like:'A child learning animals with a parent pointing and saying “dog… cat… dog” is <b>supervised</b>, because someone gives the answers. A child sorting a box of buttons alone, by whatever looks similar, is <b>unsupervised</b>. Nobody told the child the “right” piles.',
+ h:315,v:{Supervised:supFrames,Unsupervised:unsFrames},why:'With answers, a model can check its own mistakes and improve. Without answers, all it can do is look for things that resemble each other.',use:'Supervised when past data contains the outcome you want to predict. Unsupervised when you want to explore and discover groups.',oops:'Expecting clusters to be “correct”. There is no answer key, so judge them by whether they are useful.',
+ rev:'Supervised has an answer key and predicts. Unsupervised has none and discovers groups.',
+ ask:['You have 10,000 old emails, each marked spam or not spam. Which type of learning fits?',['Supervised','Unsupervised','Neither'],'The marks are labels, so the model has an answer key to learn from.']},
+{id:'ml-regression',t:'Regression',like:'Tie a stick to several nails using springs. Each spring pulls the stick towards its own nail. The stick settles where all the pulls are <b>balanced</b>. The nails are your data and the resting stick is the regression line.',
+ h:328,f:regFrames,code:['model = LinearRegression()','model.fit(temperature, drinks)','model.predict([[30]])'],hlf:[[],[],[],1,1,1,2,2],why:'The line that misses the least on past days is our best summary of the habit, so we use it to guess new days.',use:'When the answer is a number: sales, price, delivery time, marks.',oops:'Being fooled by the name “logistic regression”. It is used for yes/no answers, by predicting how likely a “yes” is. Also, a line shows that two things move together, not that one causes the other.',
+ rev:'Find the line with the smallest total miss, then read new answers off it. Use it for numbers.',
+ ask:['Your data covers 20–38°C. How much should you trust the line at 50°C?',['Very little, as it has never seen such days','Fully, because the line continues','More than at 30°C'],'A model only knows the range it has seen. Beyond that, it is guessing.']},
+{id:'ml-tree',t:'Decision trees',like:'Remember the game “20 Questions”? A good player does not start with “Is it my neighbour’s cat?” They ask, “Is it alive?”, because it <b>splits the possibilities well</b>. A decision tree plays the same game with your data.',
+ h:315,f:treeFrames,code:['tree = DecisionTreeClassifier()','tree.fit(X, ordered_dessert)','tree.predict(new_table)'],hlf:[[],1,1,1,1,2],why:'Each question makes the boxes purer, with more of one kind in each. When a box is pure enough, the answer is obvious.',use:'When you must explain the decision to others, or when the pattern is made of if-this-then-that rules.',oops:'Letting the tree grow without limits. It will add questions until every single row has its own leaf, which is memorising.',
+ rev:'Ask the question that splits best, then repeat on each mixed box. Reads like a flowchart.',
+ ask:['How does a tree choose its first question?',['It picks the one that separates the classes most cleanly','It picks the first column','It picks at random'],'It tries many possible questions and keeps the one that leaves the least mixed boxes.']},
+{id:'ml-forest',t:'Random forest',like:'Planning a trip? One friend’s advice may be odd. Ask <b>a hundred friends with different experiences</b> and go with the majority, and one odd opinion won’t spoil your holiday. A random forest is that crowd of friends.',
+ h:305,f:forestFrames,code:['forest = RandomForestClassifier()','forest.fit(X, y)','forest.predict(new_customer)'],hlf:[0,1,2,2],why:'Different trees make different mistakes. When they vote, the random mistakes mostly cancel out and the shared truth remains.',use:'When one tree is not reliable enough and you care more about good predictions than about a simple explanation.',oops:'Thinking more trees always fix the problem. If the data itself is wrong or one-sided, all the trees learn the same wrong thing.',
+ rev:'Many different trees vote. More stable than one tree, but harder to explain.',
+ ask:['Why does each tree see different rows and columns?',['So that they make different mistakes, which voting can cancel','To save electricity','So that all trees become identical'],'If all the trees were the same, voting would add nothing.']},
+{id:'ml-overfit',t:'Underfitting and overfitting',like:'Three students prepare for an exam. One barely studies. One understands the ideas. One <b>memorises last year’s answers word for word</b>. In a repeat of the old paper the memoriser tops the class. When the questions change, only the one who understood does well.',
+ h:300,f:fitFrames,why:'Real data has a pattern plus random noise. The pattern repeats tomorrow, but the noise does not. Memorising noise is wasted effort.',use:'Check this for every model by comparing its score on old data with its score on unseen data. A big gap means overfitting.',oops:'Celebrating a 100% score on training data. It is more often a warning than a victory.',
+ rev:'Too simple misses the pattern. Too complex memorises noise. Judge on unseen data.',
+ ask:['A model scores 99% on training data and 60% on new data. What happened?',['Overfitting','Underfitting','Nothing, this is normal'],'It memorised the training data and did not learn the general pattern.']},
+{id:'ml-cluster',t:'Clustering with k-means',like:'Three food trucks park in a big field. People walk to the <b>nearest</b> truck. Each truck then drives to the <b>middle of its crowd</b> to serve them better. Some people now find another truck nearer and switch. Repeat until nobody moves.',
+ h:315,v:{'3 groups':kmFrames(3),'2 groups':kmFrames(2)},code:['model = KMeans(n_clusters=3)','model.fit(customers)','model.labels_'],why:'The two simple moves, “join the nearest” and “move to the middle”, make the groups tighter each time, until they settle.',use:'Finding customer types, grouping similar products, or exploring data when you have no labels.',oops:'Forgetting to bring columns to a similar scale. If spending runs to thousands and visits only to ten, spending will decide every group alone.',
+ rev:'Join the nearest star, move the star to the middle, repeat. You choose how many groups.',
+ ask:['In k-means, who decides the number of groups?',['You do','The computer always finds it','It is always 3'],'You choose K. It is wise to try a few values and see which grouping is useful.']},
+{id:'ml-choose',t:'Choosing a model',like:'You don’t pick a vehicle by asking which is “best”. You ask: how far, how many people, what road? A bicycle beats a truck in a narrow lane. In the same way, the <b>question and the data</b> choose the model, not fashion.',
+ h:315,f:chooseFrames,pick:true,why:'The shape of the answer decides the family. After that, you choose between a simple model you can explain and a complex one that may be more accurate.',use:'Go through this at the start of every project, before writing any code.',oops:'Starting with the most powerful model. Begin with a simple one as a baseline. If a complex model hardly beats it, keep the simple one.',
+ rev:'Number → regression. Category → classification. No labels → clustering. Start simple.',
+ ask:['A bank must explain to every customer why a loan was refused. Which is a sensible first choice?',['A small decision tree','A forest of 1,000 trees','k-means clustering'],'A small tree can be read aloud as rules. Clustering does not even predict approve or refuse.']}],
+quiz:[['“How many cups will we sell on Sunday?” Which family of model?',['Regression','Classification','Clustering'],'The answer is a number.','ml-choose'],
+['What is a label?',['The known answer for a past example','The name of a column','The title of a chart'],'Labels are the answer key that supervised learning needs.','ml-types'],
+['In regression, what does “training” try to reduce?',['The total miss between the line and the dots','The number of dots','The length of the line'],'The best line is the one with the smallest total miss, with big misses counting extra.','ml-regression'],
+['Logistic regression is mainly used for…',['yes/no predictions','predicting prices','finding groups'],'Despite its name, it predicts how likely a category is.','ml-regression'],
+['A tree has as many leaves as there are rows. What is the danger?',['It has memorised the data','It is too simple','It cannot be drawn'],'One leaf per row is pure memory, and it will struggle with new rows.','ml-tree'],
+['Why is a forest usually steadier than one tree?',['Random mistakes cancel out in the vote','It uses less data','It asks no questions'],'Different trees make different mistakes, so the majority is usually safer.','ml-forest'],
+['A model does badly on both old and new data. This is…',['underfitting','overfitting','a perfect fit'],'It is too simple to catch even the basic pattern.','ml-overfit'],
+['What are the two repeating moves in k-means?',['Join the nearest centre, then move the centre to the middle','Split, then vote','Tilt, then measure'],'These two moves repeat until nobody switches group.','ml-cluster']],
+gloss:[['Baseline','A simple first model that others must beat.','ml-choose'],['Best fit line','The line with the smallest total miss.','ml-regression'],['Classification','Predicting a category, such as yes or no.','ml-choose'],['Cluster','A group of similar items found without labels.','ml-cluster'],['Centroid','The middle point of a cluster (the star in our animation).','ml-cluster'],['Decision tree','A model made of yes/no questions, like a flowchart.','ml-tree'],['Feature','An input column the model looks at, such as time of visit.','ml-tree'],['K','The number of groups you ask k-means to find.','ml-cluster'],['Label','The known answer attached to a past example.','ml-types'],['Leaf','The end of a tree branch, where the answer sits.','ml-tree'],['Model','A machine that learned a pattern from examples.','ml-types'],['Noise','Random wobble in data that will not repeat.','ml-overfit'],['Overfitting','Memorising old data and failing on new data.','ml-overfit'],['Random forest','Many different trees that vote.','ml-forest'],['Regression','Predicting a number.','ml-regression'],['Residual','The gap between the real value and the prediction (the red springs).','ml-regression'],['Supervised learning','Learning from examples that come with answers.','ml-types'],['Training','Adjusting the model until it misses as little as possible.','ml-regression'],['Underfitting','Being too simple to catch the pattern.','ml-overfit'],['Unsupervised learning','Finding structure in data that has no answers.','ml-types']]});
+/* ================= METRICS ================= */
+const leav=[1,4,7,10,13,16],flag=[1,4,7,10,8]; /* 20 customers: 6 leave, 5 flagged, 4 correctly */
+const kind=i=>leav.includes(i)?flag.includes(i)?'TP':'FN':flag.includes(i)?'FP':'TN';
+const mem=k=>[...Array(20).keys()].filter(i=>kind(i)===k);
+const dot=(i,x,y,f,o)=>C('p'+i,x,y,13,(leav.includes(i)?'a':'b')+(f&&flag.includes(i)?' hot':''),leav.includes(i)?'✕':'☺',o);
+const cmFrames=()=>{const g=f=>[...Array(20).keys()].map(i=>dot(i,95+(i%10)*56,110+Math.floor(i/10)*70,f)),k=[C('k1',180,270,11,'a','✕'),T('k1t',198,270,'really leaving','s'),C('k2',360,270,11,'b','☺'),T('k2t',378,270,'staying','s')];
+ const q={TP:[150,44,'Correct alarm','good'],FN:[420,44,'Missed','bad'],FP:[150,174,'False alarm','bad'],TN:[420,174,'Correctly left alone','good']};
+ const grid=(sh)=>[T('c1',280,16,'Model raised the alarm','lg'),T('c2',550,16,'Model stayed quiet','lg'),T('r1',72,104,'Really\nleaving','lg'),T('r2',72,234,'Really\nstaying','lg'),
+  Object.entries(q).map(([n,v])=>[B('q'+n,v[0],v[1]-10,260,122,'',sh.includes(n)?v[3]:'bin'),sh.includes(n)&&T('t'+n,v[0]+130,v[1]+94,`${mem(n).length}  ${v[2]} (${n})`,'lg')]),
+  Object.keys(q).map(n=>mem(n).map((i,j)=>dot(i,q[n][0]+30+(j%7)*33,q[n][1]+16+Math.floor(j/7)*36,1)))];
+ return[F('The café has 20 customers. Six (✕) are about to leave us, but we don’t know which ones yet.',[g(0),k]),
+ F('A model raises an alarm for five people, shown with a dark ring. Is it right? Let us sort everyone into four boxes.',[g(1),k]),
+ F('Alarm raised, and they really were leaving: a <b>true positive</b>. We can act in time.',grid(['TP'])),
+ F('Alarm raised, but they were happy: a <b>false positive</b>. We bothered someone for nothing.',grid(['TP','FP'])),
+ F('No alarm, but they were leaving: a <b>false negative</b>. We lost them and never knew.',grid(['TP','FP','FN'])),
+ F('No alarm, and they were happy: a <b>true negative</b>. All is well. These four boxes make the <b>confusion matrix</b>.',grid(['TP','FP','FN','TN']))]};
+
+const trapFrames=()=>{const fr=[17,38,52,71,94],fp=[8,25,44,60,79,90],s=(m)=>[...Array(100).keys()].map(i=>{const f=fr.includes(i),fl=m>1&&(fr.slice(0,4).includes(i)||fp.includes(i));return C('p'+i,28+(i%20)*22,40+Math.floor(i/20)*44,8.5,(m&&f?'bad':'b')+(fl?' hot':''),m&&f?'!':'')});
+ const bar=(a,b,n)=>[T('t0',585,24,n,'lg'),T('t1',585,58,'Accuracy','soft'),B('a0',505,72,160,28,'','bin'),B('a1',505,72,a*1.6,28,a+'%','fgood'),T('t2',585,128,'Frauds caught','soft'),B('b0',505,142,160,28,'','bin'),B('b1',505,142,Math.max(0,b*32),28,b?b+' of 5':'','fgood'),!b&&T('b2',585,156,'0 of 5','badt lg')];
+ return[F('The café gets 100 card payments. Can a model spot the fake ones?',s(0)),
+ F('Here is the truth: only <b>5 of the 100</b> are frauds, marked in red.',s(1)),
+ F('Meet the lazy model. It looks at nothing and says “all fine” every time. It is right 95 times out of 100: <b>95% accurate!</b>',[s(1),bar(95,0,'Lazy model')]),
+ F('But it caught <b>zero</b> frauds. It is useless at the one job we gave it. This is the accuracy trap.',[s(1),bar(95,0,'Lazy model')]),
+ F('A real model raises 10 alarms (dark rings). It catches 4 frauds and bothers 6 honest people. Accuracy <b>drops</b> to 93%, yet it is far more useful.',[s(2),bar(93,4,'Real model')])]};
+
+const net=(m)=>{const x={TP:[[90,110],[140,90],[190,110],[140,140]],FP:[[215,150]],FN:[[320,95],[360,140]],TN:[...Array(13).keys()].map(i=>[430+(i%5)*48,75+Math.floor(i/5)*50])};
+ return[B('net',50,50,210,140,'','frame'),T('nt',155,32,'The net: 5 alarms','lg'),Object.keys(x).map(k=>mem(k).map((i,j)=>dot(i,...x[k][j],0,{o:m&&!m.includes(k)?.15:1})))]};
+const precFrames=()=>[F('Think of the model as a net. Everyone inside the dark box got an alarm. ✕ people are really leaving.',net()),
+ F('Precision looks <b>only inside the net</b>. Forget everyone else for a moment.',net(['TP','FP'])),
+ F('Of the 5 inside, 4 were really leaving and 1 was not. Precision is <b>4 out of 5, or 80%</b>.',[net(['TP','FP']),B('r',110,220,480,46,'Precision: 4 right out of 5 alarms','good')]),
+ F('Precision answers: <b>“When the model raises an alarm, how often should I believe it?”</b>',[net(['TP','FP']),B('r',110,220,480,46,'High precision = few false alarms','good')])];
+const recFrames=()=>[F('Same people and same net. Now ask a different question.',net()),
+ F('Recall looks <b>only at the people who were really leaving</b>, inside or outside the net. There are 6 of them.',net(['TP','FN'])),
+ F('The net caught 4 of those 6, and 2 slipped away. Recall is <b>4 out of 6, about 67%</b>.',[net(['TP','FN']),B('r',110,220,480,46,'Recall: 4 found out of 6 who were leaving','good')]),
+ F('Recall answers: <b>“Of everyone we needed to find, how many did we find?”</b>',[net(['TP','FN']),B('r',110,220,480,46,'High recall = few people missed','good')])];
+
+const thrFrames=()=>{const l=[.92,.85,.78,.66,.55,.35],s=[.72,.6,.48,.42,.38,.3,.26,.22,.18,.15,.12,.08,.05,.02],X=v=>60+v*580;
+ return[.1,.2,.3,.4,.5,.6,.7,.8,.9].map(t=>{const tp=l.filter(v=>v>t).length,fp=s.filter(v=>v>t).length,p=Math.round(tp/(tp+fp)*100),r=Math.round(tp/6*100);
+ return F(`Raise the alarm when the score is above <b>${t}</b>. We flag ${tp+fp}: ${tp} really leaving and ${fp} false alarm${fp===1?'':'s'}. ${6-tp?`<b>${6-tp}</b> slipped away.`:'Nobody slipped away.'} ${t<.35?'A nervous alarm catches everyone but cries wolf often.':t<.65?'Somewhere in the middle, we balance both.':'A strict alarm is easy to believe but misses many people.'}`,
+ [B('z',X(t),20,650-X(t),124,'','zone'),L('ax',50,144,650,144,'ax'),T('a0',60,160,'0','soft'),T('a1',640,160,'1','soft'),T('a2',350,160,'model’s score: how likely to leave','soft'),L('cut',X(t),14,X(t),150,'thick'),T('ct',t>.75?X(t)-46:X(t)+46,8+6,'alarm '+(t>.75?'→':'→'),'lg'),
+ l.map((v,i)=>C('l'+i,X(v),58,12,'a'+(v>t?' hot':''),'✕')),s.map((v,i)=>C('s'+i,X(v),108,12,'b'+(v>t?' hot':''),'☺')),
+ T('p0',110,196,'Precision','lg'),B('p1',180,182,440,28,'','bin'),B('p2',180,182,p*4.4,28,p+'%','fd'),T('r0',110,240,'Recall','lg'),B('r1',180,226,440,28,'','bin'),B('r2',180,226,r*4.4,28,r+'%','fa')])})};
+
+const f1Frames=()=>{const s=(p,r,m,n)=>{const f=Math.round(2*p*r/(p+r)),a=(p+r)/2,b=(id,x,v,t,c)=>[B(id,x,250-v*2,90,v*2,v>12?v+'%':'',c),T(id+'t',x+45,266,t,'lg'),v<=12&&T(id+'v',x+45,238-v*2,v+'%','lg')];
+  return[T('n',340,18,n,'lg'),L('ax',60,250,650,250,'ax'),b('p',90,p,'Precision','fd'),b('r',210,r,'Recall','fa'),m>0&&b('a',370,a,'Average','grey'),m>1&&b('f',510,f,'F1','fgood')]};
+ return[F('This model raises just one alarm, and it is right. Precision is perfect. But it missed almost everyone, so recall is tiny.',s(100,10,0,'An overcautious model')),
+ F('The ordinary average says 55%, which sounds fair. But would you call this a half-decent model? The average is <b>hiding the weak side</b>.',s(100,10,1,'An overcautious model')),
+ F('F1 stays close to the <b>weaker</b> of the two: only 18%. It refuses to be impressed by one good number.',s(100,10,2,'An overcautious model')),
+ F('Our café model has 80% precision and 67% recall. Both are decent, so F1 is decent too: 73%.',s(80,67,2,'Our café model')),
+ F('When the two are equal, F1 is the same number. To raise F1 you must lift the <b>weaker side</b>.',s(75,75,2,'A balanced model'))]};
+
+const spIdx=[7,13,2,18,5,10,16,0,9,14,3,19,11,6,17,1,8,15,4,12];
+const splitFrames=()=>{const zn=[['Training',12,20,'a'],['Validation',4,300,'d'],['Test',4,500,'b']];
+ const z=()=>[B('z0',14,60,266,180,'','bin'),B('z1',300,60,176,180,'','bin'),B('z2',500,60,176,180,'','bin'),T('n0',147,40,'Training (60%)','lg'),T('n1',388,40,'Validation (20%)','lg'),T('n2',588,40,'Test (20%)','lg')];
+ const s=(m,lock)=>[...Array(20).keys()].map(i=>{const p=spIdx.indexOf(i);if(m===0)return B('c'+i,65+(i%10)*58,90+Math.floor(i/10)*60,46,40,i+1,'c');if(m===1)return B('c'+i,65+(p%10)*58,90+Math.floor(p/10)*60,46,40,i+1,'c');
+  const g=p<12?0:p<16?1:2,k=g?p-(g===1?12:16):p;return B('c'+i,(g?g===1?330:530:32)+(k%(g?2:4))*60,g?84+Math.floor(k/2)*56:76+Math.floor(k/4)*54,48,40,g===2&&lock?'🔒':i+1,['a','d','b'][g])});
+ return[F('Here are 20 rows of past data. If we use all of them to teach the model, how will we ever check it honestly?',s(0)),
+ F('First, <b>shuffle</b>. Otherwise one part may contain only January and another only June.',s(1),1),
+ F('Split into three parts. The test part is <b>locked away</b> right now.',[z(),s(2,1)],1),
+ F('<b>Training set</b> is the textbook. The model learns only from these rows.',[z(),s(2,1),B('m',72,252,150,34,'model learns here','a')],2),
+ F('<b>Validation set</b> is the mock exam. We try three versions, compare their scores and pick B.',[z(),s(2,1),B('v0',300,252,54,34,'A 78','grey'),B('v1',361,252,54,34,'B 84','good hot'),B('v2',422,252,54,34,'C 80','grey')],3),
+ F('<b>Test set</b> is the final exam. Unlock it <b>once</b>, at the very end. 82% is the honest score to report.',[z(),s(2,0),B('t',518,252,140,34,'final score: 82','good hot')],4)]};
+const leakFrames=()=>{const s=(m)=>[B('z0',40,60,360,150,'','bin'),T('n0',220,40,'Training (the textbook)','lg'),B('z1',440,60,220,150,'','bin'),T('n1',550,40,'Test (the final exam)','lg'),[...Array(8).keys()].map(i=>B('a'+i,60+(i%4)*56,80+Math.floor(i/4)*58,46,42,i+1,'a')),[9,10,11,12].map((v,i)=>B('b'+i,480+(i%2)*80,80+Math.floor(i/2)*58,46,42,v,'b')),m>0&&[9,10].map((v,i)=>B('x'+i,m>0?310:480,80+i*58,46,42,v,'bad hot',{from:[480+i*80,80]}))];
+ return[F('Training rows teach. Test rows examine. They must never mix.',s(0)),
+ F('By mistake, two test rows also land in the training part. This is <b>data leakage</b>: the exam paper has leaked.',s(1)),
+ F('The test score shoots up to 98%. Everyone celebrates, but the model has simply <b>seen the questions before</b>.',[s(1),B('r',440,230,220,36,'Test score: 98%!','bad')]),
+ F('In real life, nothing is leaked in advance and the score drops to 70%. If a result looks too good to be true, look for a leak.',[s(1),B('r',440,230,220,36,'Test score: 98%','bad'),B('q',40,230,360,36,'With real customers: 70%','bad hot')])]};
+
+const kpiFrames=()=>{const st=[['Model score','precision 80%','d'],['Action','5 coupons sent','c'],['Result','2 stay with us','b'],['Money','₹950 gained','good']];
+ const s=(k,ex)=>[st.map((x,i)=>i<=k&&[B('b'+i,14+i*174,60,150,80,x[0]+'\n'+x[1],x[2]+(i===k?' hot':'')),i<k&&L('l'+i,166+i*174,100,184+i*174,100,'ax',{ar:1})]),ex];
+ return[F('Our model raised 5 alarms and 4 were right. The data team is happy with 80% precision. But the owner asks: <b>“So what?”</b>',s(0)),
+ F('A prediction does nothing by itself. Someone must <b>act</b> on it. We send a ₹50 coupon to each of the 5 people, costing ₹250.',s(1,B('c',188,170,150,40,'cost: ₹250','bad'))),
+ F('Of the 4 who were really leaving, 2 use the coupon and stay.',s(2,B('c',188,170,150,40,'cost: ₹250','bad'))),
+ F('Each customer who stays is worth ₹600 to us. We gained ₹1,200 and spent ₹250, so we are <b>₹950</b> better off.',s(3,[B('c',188,170,150,40,'cost: ₹250','bad'),B('e',362,170,150,40,'worth: ₹1,200','good'),B('n',536,170,150,40,'net: ₹950','fgood')])),
+ F('The model metric tells us if the <b>model</b> works. The KPI tells us if the <b>business</b> is better. You need both, and the KPI has the final say.',s(3,[B('mm',14,176,324,44,'Model metric: precision, recall','d'),B('kk',362,176,324,44,'KPI: customers kept, money earned','good')]))]};
+
+TABS.push({id:'metrics',name:'Model and business metrics',h:'Know if it really works',lead:'A single score can fool you. Learn which question each metric answers, and when a good number hides a bad model.',topics:[
+{id:'metrics-matrix',t:'The confusion matrix',like:'Think of a smoke alarm. It rings and there is a fire: well done. It rings because you burnt toast: annoying. It stays silent during a fire: <b>dangerous</b>. It stays silent on a normal day: perfect. Every yes/no model has just these four outcomes.',
+ h:300,f:cmFrames,why:'“Right” and “wrong” are not detailed enough. There are two ways to be wrong, and they rarely cost the same.',use:'Draw this first for any yes/no model. Every other metric on this page is built from these four boxes.',oops:'Mixing up the names. Read them backwards: “positive” means the model raised an alarm, and “false” means it was wrong to do so.',
+ rev:'Four boxes: correct alarm (TP), false alarm (FP), missed (FN), correctly quiet (TN).',
+ ask:['A medical test says “healthy”, but the person is ill. What is this?',['False negative','False positive','True negative'],'The test stayed quiet (negative) and that was wrong (false).']},
+{id:'metrics-trap',t:'The accuracy trap',like:'A guard sleeps through every shift and writes “no thief today” in the register. Since thieves come only 5 nights in 100, the register is <b>95% correct</b>. Would you give this guard a bonus?',
+ h:260,f:trapFrames,why:'When one outcome is rare, always guessing the common one looks accurate. The rare cases, usually the ones we care about, get buried.',use:'Trust accuracy only when both outcomes are about equally common and both mistakes cost about the same.',oops:'Reporting accuracy without comparing it to the lazy guess. If “always say no” gives 95%, then your 95% model has learnt nothing.',
+ rev:'If only 5% are frauds, a model that catches none is still 95% accurate. Compare with the lazy guess.',
+ ask:['Only 1% of patients have a disease. A model is 99% accurate. What do you conclude?',['Nothing yet, since saying “healthy” to everyone also gives 99%','It is an excellent model','It catches 99% of patients who are ill'],'The lazy guess reaches 99% as well. Check how many ill patients it actually found.']},
+{id:'metrics-pr',t:'Precision and recall',like:'You go fishing with a net. <b>Precision</b> asks: of what is in my net, how much is fish and not old boots? <b>Recall</b> asks: of all the fish in the lake, how many did I catch? A tiny net may hold only fish but miss most of the lake.',
+ h:290,v:{Precision:precFrames,Recall:recFrames},code:{Precision:['precision_score(actual, predicted)'],Recall:['recall_score(actual, predicted)']},why:'Both count the same correct alarms, but compare them with different crowds: everyone <b>flagged</b>, or everyone who <b>should have been</b> flagged.',use:'Watch precision when false alarms hurt, such as a spam filter hiding a job offer. Watch recall when misses hurt, such as disease screening.',oops:'Quoting only one of them. Either one alone is easy to cheat: flag everybody and recall is 100%.',
+ rev:'Precision: can I believe the alarm? Recall: did we find them all?',
+ ask:['For an airport weapon scanner, which matters more?',['Recall, as missing one is far worse than an extra check','Precision, as extra checks are terrible','Neither'],'A false alarm costs two minutes. A miss could cost lives.']},
+{id:'metrics-threshold',t:'The threshold trade-off',like:'A smoke alarm has a sensitivity dial. Turn it high and it catches every fire, but also every piece of toast. Turn it low and it is peaceful, but it may sleep through a real fire. <b>There is no free setting.</b> You choose which mistake you can live with.',
+ h:270,f:thrFrames,hint:'Drag the slider below the picture to move the cut-off yourself.',why:'A model gives a score, not a yes or no. The cut-off turns the score into a decision, and moving it swaps one kind of mistake for the other.',use:'Set it with the business team by asking what a false alarm costs and what a miss costs.',oops:'Leaving the cut-off at 0.5 because it is the default. Nothing makes 0.5 right for your problem.',
+ rev:'Lower cut-off: more recall, more false alarms. Higher cut-off: usually more precision, more misses.',
+ ask:['You raise the cut-off so that only very sure cases are flagged. What usually happens?',['Precision rises and recall falls','Both rise','Recall rises and precision falls'],'Fewer alarms are easier to believe, but more real cases slip away.']},
+{id:'metrics-f1',t:'F1 score',like:'A bicycle with one perfect wheel and one flat tyre does not run at “half speed”. It barely runs. F1 treats precision and recall as <b>two wheels</b>: the ride is only about as good as the weaker one.',
+ h:285,f:f1Frames,why:'An ordinary average lets a strong side cover up a weak one. F1 is a stricter kind of average that is pulled towards the lower number.',use:'When you need one number to compare models, one class is rare, and both kinds of mistake matter.',oops:'Using F1 when one mistake is clearly worse. F1 treats both as equally important, so look at recall or precision directly instead.',
+ rev:'One number for precision and recall together. It stays near the weaker one.',
+ ask:['A model has precision 100% and recall 10%. Its F1 will be…',['low, near 18%','55%','100%'],'F1 stays close to the weaker side.']},
+{id:'metrics-splits',t:'Train, validation and test sets',like:'The <b>textbook</b> teaches you. The <b>mock exam</b> shows what to improve. The <b>final exam</b> tells the world how good you really are. If the final paper is leaked and you practise on it, your marks mean nothing.',
+ h:300,v:{'The three-way split':splitFrames,'When the exam leaks':leakFrames},code:{'The three-way split':['# learn, choose, then judge','split_data(shuffle=True)','model.fit(train)','compare_models(validation)','final_score(test)']},why:'A model can memorise. Only rows it has never seen can show whether it understood.',use:'In every supervised project. For data ordered by time, don’t shuffle: train on the past and test on the most recent part.',oops:'Checking the test set again and again while improving the model. Slowly it turns into another mock exam, and your final score becomes too hopeful.',
+ rev:'Train to learn, validate to choose, test once to judge. Never let test rows leak.',
+ ask:['You want to choose between three versions of a model. Which set do you compare them on?',['Validation set','Test set','Training set'],'Choosing is the job of the mock exam. The test set stays locked until the end.']},
+{id:'metrics-kpi',t:'From model metrics to KPIs',like:'A chef says, “I chopped onions 20% faster!” The owner asks, “Did customers get their food sooner? Did they come back?” Chopping speed is a <b>model metric</b>. Returning customers are the <b>KPI</b>.',
+ h:240,f:kpiFrames,why:'A model’s score creates value only through a chain: prediction, action, changed behaviour, business result. If any link breaks, the score is worth nothing.',use:'Agree on the KPI before building the model. Then ask which model mistake harms that KPI most.',oops:'Celebrating vanity numbers such as app downloads. A good KPI is tied to a goal, can be acted upon, and is checked regularly.',
+ rev:'Model metric: is the model right? KPI: is the business better? Connect the two.',
+ ask:['Recall improved by 10%, but the number of customers kept did not change. What should you check?',['Whether anyone is acting on the predictions, and whether the action works','Whether recall can go up by another 10%','Whether to hide the KPI'],'Look for the broken link in the chain between prediction and result.']}],
+quiz:[['A spam filter sends a real job offer to spam. This is a…',['false positive','false negative','true positive'],'It raised an alarm (positive) and was wrong (false).','metrics-matrix'],
+['2% of parcels get lost. A model that always says “will arrive” has what accuracy?',['98%','2%','50%'],'It is right 98 times out of 100, and it finds no lost parcels at all.','metrics-trap'],
+['“When it raises an alarm, can I believe it?” Which metric answers this?',['Precision','Recall','Accuracy'],'Precision looks only at the alarms that were raised.','metrics-pr'],
+['A model flags everybody. What is certainly true?',['Recall is 100%','Precision is 100%','Accuracy is 100%'],'Nobody is missed, but there may be many false alarms.','metrics-pr'],
+['For cancer screening, where would you usually set the cut-off?',['Lower, to miss fewer patients','As high as possible','Always exactly 0.5'],'A missed patient is worse than an extra check-up.','metrics-threshold'],
+['Why not simply average precision and recall?',['A strong side would hide a weak side','Averages are too slow','They are measured in different units'],'F1 stays close to the weaker one.','metrics-f1'],
+['How often should you use the test set?',['Once, at the very end','After every small change','Never'],'Using it repeatedly turns it into another practice exam.','metrics-splits'],
+['A test score jumps from 80% to 99% overnight. What is the first thing to suspect?',['Data leakage','A miracle','Underfitting'],'Results that look too good often mean the model has seen the answers.','metrics-splits'],
+['Which of these is a KPI for the café?',['Customers kept each month','F1 score','Number of trees in the forest'],'A KPI measures the business goal, not the model.','metrics-kpi']],
+gloss:[['Accuracy','The share of all predictions that were right.','metrics-trap'],['Confusion matrix','A 2×2 table of correct alarms, false alarms, misses and correct silences.','metrics-matrix'],['Data leakage','Test or future information slipping into training.','metrics-splits'],['F1 score','One number for precision and recall, pulled to the weaker one.','metrics-f1'],['False negative','A real case the model missed.','metrics-matrix'],['False positive','A false alarm.','metrics-matrix'],['Imbalanced data','Data where one outcome is much rarer than the other.','metrics-trap'],['KPI','Key performance indicator: a number that shows if the business goal is being met.','metrics-kpi'],['Precision','Of the alarms raised, how many were right.','metrics-pr'],['Recall','Of the real cases, how many were found.','metrics-pr'],['Test set','Locked rows, used once for the final honest score.','metrics-splits'],['Threshold','The cut-off that turns a score into a yes or no.','metrics-threshold'],['Training set','The rows the model learns from.','metrics-splits'],['True negative','Correctly staying quiet.','metrics-matrix'],['True positive','A correct alarm.','metrics-matrix'],['Validation set','Rows used to compare versions and tune the model.','metrics-splits'],['Vanity metric','A number that looks impressive but does not guide any decision.','metrics-kpi']]});
+/* ================= PANDAS ================= */
+const axisFrames=ax=>()=>{const c=['coffee','tea','cake'],r=['Mon','Tue','Wed'],v=[[10,5,3],[12,6,2],[8,4,5]],w=100;
+ const s=(k)=>[B('h',90,30,80,40,'day','head'),c.map((n,j)=>B('h'+j,170+j*w,30,w,40,n,'head')),r.map((n,i)=>[B('i'+i,90,70+i*46,80,46,n,ax&&k===i?'c':'grey'),v[i].map((x,j)=>B('v'+i+j,170+j*w,70+i*46,w,46,x,k===(ax?i:j)?'c':'cell'))]),
+  k>=0&&k<3&&(ax?B('f',168,68+k*46,304,50,'','frame'):B('f',168+k*w,68,104,142,'','frame')),
+  ax?[k>=0&&B('sh',490,30,90,40,'total','head'),r.map((n,i)=>i<=k&&B('s'+i,490,70+i*46,90,46,sum(v[i]),'b',{from:[380,70+i*46]}))]:[k>=0&&B('sh',90,222,80,44,'total','head'),c.map((n,j)=>j<=k&&B('s'+j,170+j*w,222,w,44,sum(v.map(x=>x[j])),'b',{from:[170+j*w,162]}))]];
+ return ax?[F('A DataFrame is a table: rows are days and columns are items. We want the total sold on <b>each day</b>.',s(-1)),...r.map((n,i)=>F(`axis=1 walks <b>across</b> the row. ${n}: ${v[i].join(' + ')} = <b>${sum(v[i])}</b>.`,s(i),0)),F('The columns were squeezed together, and we got one answer per row.',s(3),0)]
+ :[F('A DataFrame is a table: rows are days and columns are items. We want the total sold for <b>each item</b>.',s(-1)),...c.map((n,j)=>{const q=v.map(x=>x[j]);return F(`axis=0 walks <b>down</b> the column. ${n}: ${q.join(' + ')} = <b>${sum(q)}</b>.`,s(j),0)}),F('The rows were squeezed together, and we got one answer per column. This is what sum() does by default.',s(3),0)]};
+
+const missFrames=k=>()=>{const v=[100,120,null,110,null,470],nm=['Asha','Ravi','Meera','Kabir','Zoya','Dev'],fill={mean:200,median:115}[k];
+ const s=(m,cur)=>{let y=0;return[R('h',60,24,[90,90],['name','bill'],'head'),v.map((x,i)=>{const gone=k==='drop'&&m>1&&x===null,yy=52+(k==='drop'&&m>2?y:i)*34;if(!gone)y++;
+  return gone&&m>2?null:R('r'+i,60+(gone?-40:0),yy,[90,90],[nm[i],x===null?(m>1&&fill?fill:'NaN'):x],[x===null&&m?'c':'cell',x===null?(m>1&&fill?'good hot':'nul'):m===1&&fill?'c':'cell'],gone?{o:.3}:{})})]};
+ const say=(t,c='c',e='')=>[B('p',320,60,340,110,t,c),e&&T('e',490,200,e,'soft')];
+ const f=[F('Six bills, but two are <b>missing</b>. Pandas shows a gap as NaN. It means “we don’t know”, not zero.',s(0)),F('First, find the gaps with isna(). Then ask <b>why</b> they are missing before touching them.',[s(k==='drop'?1:0),say('isna().sum() → 2 gaps\nWhy are they missing?')],0)];
+ if(k==='drop')f.push(F('dropna() removes every row that has a gap.',[s(2),say('Meera and Zoya are removed','bad')],1),F('It is clean and simple, but we lost <b>2 of 6 customers</b> along with everything else we knew about them.',[s(3),say('4 rows left out of 6','bad','Fine when gaps are few and random')],1));
+ if(k==='mean')f.push(F('The mean adds the known bills and shares them equally: 800 ÷ 4 = <b>200</b>. Pandas skips the gaps while calculating.',[s(1),say('100 + 120 + 110 + 470 = 800\n800 ÷ 4 = 200')],1),F('Both gaps become 200. But look: three of the four real bills are near 110. One big bill of 470 <b>pulled the mean up</b>.',[s(2),say('Is 200 a typical bill?\nNot really!','bad')],2));
+ if(k==='median')f.push(F('The median lines up the known bills and takes the <b>middle</b>: 100, 110, 120, 470. The middle is between 110 and 120, so <b>115</b>.',[s(1),say('100   110 | 120   470\nmiddle = 115')],1),F('Both gaps become 115, which is close to a typical bill. The big 470 could not pull the median.',[s(2),say('115 looks like a normal bill','good','A safer choice when some values are extreme')],2));
+ return f};
+
+const dupFrames=k=>()=>{const d=[['Asha','98100','Pune'],['Ravi','87200','Delhi'],['Asha','98100','Pune'],['asha ','98100','Pune'],['Meera','99300','Goa']],w=[80,80,70],by=k==='phone';
+ const s=(m,gone=[],clean)=>{const seen=[...new Set(d.slice(0,m+1).map(r=>by?r[1]:r.join(' ')))];
+  return[R('h',30,24,w,['name','phone','city'],'head'),d.map((r,i)=>R('r'+i,30+(gone.includes(i)?30:0),56+i*42,w,[clean?r[0].trim()[0].toUpperCase()+r[0].trim().slice(1):r[0],r[1],r[2]],i===m?gone.includes(i)?'bad hot':'c hot':gone.includes(i)?'bad':by&&m>=0?['cell','c','cell']:'cell',gone.includes(i)&&i!==m?{o:.3}:{})),
+   B('nb',350,40,320,220,'','bin'),T('nt',510,24,'Notebook: “already seen”','lg'),m>=0&&seen.map((t,i)=>B('s'+t,370,56+i*42,280,32,t,'b',{from:[60,56+m*42]}))]};
+ return by?[F('This time we say what makes a person unique: the <b>phone number</b>. Names can be typed in many ways.',s(-1)),F('Tidy the text first. “asha ” with a small letter and an extra space becomes “Asha”.',s(-1,[],1),0),F('Asha’s phone is new. Write it down and keep the row.',s(0,[],1),1),F('Ravi’s phone is new too.',s(1,[],1),1),F('98100 is already in the notebook. Drop this row.',s(2,[2],1),1),F('98100 again. <b>This time the messy copy is caught.</b>',s(3,[2,3],1),1),F('Meera is new. Three real people remain.',s(4,[2,3],1),1)]
+ :[F('Did someone fill in the form twice? Pandas reads from top to bottom, keeping a notebook of rows it has seen.',s(-1)),F('Row 1 is new. Write it in the notebook and keep it.',s(0),0),F('Row 2 is new as well. Keep it.',s(1),0),F('Row 3 is <b>exactly the same</b> as one in the notebook. It is a duplicate, so drop it.',s(2,[2]),0),F('Row 4 is “asha ” with a small a and a space. To a human it is the same person. To pandas it is <b>different text</b>, so it stays!',s(3,[2]),0),F('We end with 4 rows, though there are only 3 real people. Exact matching is not enough. Try the second tab.',s(4,[2]),0)]};
+
+const X=v=>50+(v-60)*1;
+const pullFrames=()=>{const s=(v)=>{const a=[100,110,120,130,v],m=sum(a)/5;return[L('ax',40,170,680,170,'ax'),[100,200,300,400,500,600].map(t=>T('t'+t,X(t),190,t,'soft')),a.map((q,i)=>C('p'+i,X(q),150-(i<4||v<150?0:0),i===4?11:8,i===4&&v>150?'bad hot':'a')),
+  B('md',X(120)-46,60,92,30,'median 120','fb'),L('ml',X(120),92,X(120),134,'ax'),B('mn',X(m)-46,216,92,30,'mean '+m,'fd'),L('nl',X(m),212,X(m),176,'ax')]};
+ return[F('Five bills, all between 100 and 140. The mean and the median agree: a typical bill is <b>120</b>.',s(140)),F('Now one bill grows to 240. The mean starts walking after it. The median does not move.',s(240)),F('At 440, the mean is 180. <b>Four of the five customers</b> paid far less than that.',s(440)),F('At 640, the mean says 220. Nobody paid anything close to 220! The median still says 120.',s(640)),F('The mean feels <b>how far</b> each value is. The median only cares about <b>who stands in the middle</b>. If the two are far apart, look for outliers.',s(640))]};
+const iqrFrames=()=>{const v=[90,100,110,120,130,140,150,160,400],P=q=>60+(q-40)*1.6,s=(m)=>[L('ax',40,170,690,170,'ax'),[50,100,150,200,250,300,350,400].map(t=>T('t'+t,P(t),190,t,'soft')),m>0&&B('bx',P(110),110,P(150)-P(110),50,'','b'),m>1&&[B('fn',P(50),90,P(210)-P(50),72,'','frame'),T('f1',P(50)+18,76,'fence','soft'),T('f2',P(210)-18,76,'fence','soft')],v.map((q,i)=>C('p'+i,P(q),135,8,i===8&&m>2?'bad hot':'a'))];
+ return[F('Nine bills on a line. One is standing far away. But how far is <b>too far</b>? We need a fair rule.',s(0)),F('Draw a box around the <b>middle half</b> of the bills, from 110 to 150. This is the normal crowd, and the box is 40 wide.',s(1),[0,1]),F('Put a fence on each side, one and a half box-widths away. Here that is 60 beyond each edge, so the fences are at 50 and 210.',s(2),2),F('Everyone inside the fences is normal. The 400 is outside, so it is <b>flagged</b> as an outlier.',s(3),3),
+ F('Flagged does not mean deleted. Ask what it is: a <b>typing mistake</b> (fix it), a <b>different case</b> such as a party order (study it separately), or a <b>real big customer</b> (keep it!).',[s(3),B('o1',90,220,160,36,'Typo? Fix it','c'),B('o2',270,220,190,36,'Party order? Separate it','d'),B('o3',480,220,180,36,'Real? Keep it','good')],3)]};
+
+const mergeFrames=how=>()=>{const od=[['Coffee',2],['Cake',1],['Juice',1]],mn=[['Tea',60],['Coffee',120],['Cake',240]],out=[];
+ const s=(l,scan,hit)=>[T('a',85,18,'orders','lg'),T('b',585,18,'menu','lg'),R('ah',20,34,[80,50],['item','qty'],'head'),R('bh',510,34,[80,70],['item','price'],'head'),od.map((r,i)=>R('l'+i,20,62+i*36,[80,50],r,l===i?'c hot':'cell')),mn.map((r,i)=>R('m'+i,510,62+i*36,[80,70],r,hit===i?'good hot':scan!=null&&i<=scan?'grey':'cell')),
+  l!=null&&hit!=null&&L('w',154,76+l*36,506,76+hit*36,'link'),l!=null&&hit==null&&T('no',330,112,'“Juice” is not on the menu','badt lg'),
+  T('o',345,196,'result','lg'),R('oh',235,212,[80,60,80],['item','qty','price'],'head'),out.map((r,i)=>R('o'+r[0],235,240+i*30,[80,60,80],r,r.map(x=>x==='NaN'?'nul':'good'),{from:[r[0]==='Tea'?510:60,120]}))];
+ const f=[F('The order slip has the item and quantity, but no price. The menu has the prices. The shared column <b>item</b> connects them.',s(),0)];
+ out.push(['Coffee',2,120]);f.push(F('Pick up “Coffee” and look down the menu until it matches. Copy its price into the row.',s(0,1,1),1));out.push(['Cake',1,240]);f.push(F('Pick up “Cake”. Found it: 240.',s(1,2,2),1));
+ if(how!=='inner')out.push(['Juice',1,'NaN']);f.push(F(how==='inner'?'“Juice” is not on the menu. An inner merge keeps only matches, so this order <b>vanishes</b>.':'“Juice” is not on the menu. We keep the order, and its price becomes <b>NaN</b>. That NaN is a helpful clue that the menu is incomplete.',s(2,2),1));
+ if(how==='outer'){out.push(['Tea','NaN',60]);f.push(F('An outer merge also keeps menu items that nobody ordered. Tea joins in, and its quantity is NaN.',s(),1))}
+ f.push(F({left:'<b>left</b>: every order stays. Use it to add information to your main table.',inner:'<b>inner</b>: only complete pairs stay. Always check how many rows you lost.',outer:'<b>outer</b>: everything from both sides stays. It is good for finding mismatches.'}[how],s(),1));return f};
+
+const pdGroup=k=>()=>{const nm={sum:'SUM',mean:'AVG',count:'COUNT',max:'MAX'}[k],A=AGG[nm],all=[0,1,2,3,4,5],f=[F('The orders DataFrame, with categories mixed together.',binScene({colour:false},A),0),F('<b>Split.</b> Pandas cuts the DataFrame into small ones, one per category. Nothing is calculated yet.',binScene({placed:all},A),1)],seen=[];
+ G.forEach(g=>inG(g).forEach((i,n)=>{seen.push(i);const v=inG(g).filter(j=>seen.includes(j)).map(j=>O[j][3]);f.push(F(`<b>Apply.</b> In ${g}, visit ${n?'the next':'the first'} row: ${O[i][3]}. ${g}’s ${A.word}: <b>${A.say(v)}</b>.${n?` ${g} is done.`:''}`,binScene({placed:all,seen:[...seen],cur:i},A),[2,3]))}));
+ f.push(F(`<b>Combine.</b> The three answers are put together into one small table. Split, apply, combine: that is all groupby does.`,binScene({placed:all,seen,done:true},A,k),[0,1,2,3]));return f};
+const pdCode=k=>['(orders',"  .groupby('category')","  ['amount']",`  .${k}())`];
+
+TABS.push({id:'pandas',name:'Data cleaning and Pandas',h:'Tidy the data, then trust it',lead:'Real data is messy. Watch how Pandas moves through a table row by row and column by column to clean and summarise it.',topics:[
+{id:'pandas-df',t:'DataFrames and axis',like:'A DataFrame is a <b>muffin tray</b>: rows, columns and one thing in each cup. You can press the tray flat from the top, so that each column becomes one number, or from the side, so that each row becomes one number. <b>axis</b> is the direction of the press.',
+ h:285,v:{'axis=0 (down)':axisFrames(0),'axis=1 (across)':axisFrames(1)},code:{'axis=0 (down)':['sales.sum(axis=0)'],'axis=1 (across)':['sales.sum(axis=1)']},why:'The axis you name is the one that <b>disappears</b>. axis=0 squeezes the rows away and axis=1 squeezes the columns away.',use:'axis=0 for “total per column”, the usual case. axis=1 for “total per row”.',oops:'Thinking axis=1 means “for each column”. Ask instead: which direction am I walking?',
+ rev:'axis=0 walks down and gives one answer per column. axis=1 walks across and gives one per row.',
+ ask:['Rows are students and columns are subjects. You want each student’s total marks. Which axis?',['axis=1','axis=0','Either one'],'You walk across the subjects in each student’s row.']},
+{id:'pandas-missing',t:'Missing values',like:'A page is torn out of a diary. You can <b>throw away</b> the diary, or <b>write a sensible guess</b> on a new page. Before either, ask <b>why</b> it was torn. A page torn on purpose is a clue in itself.',
+ h:290,v:{'Drop the rows':missFrames('drop'),'Fill with mean':missFrames('mean'),'Fill with median':missFrames('median')},code:{'Drop the rows':["df['bill'].isna().sum()",'df = df.dropna()'],'Fill with mean':["df['bill'].isna().sum()","m = df['bill'].mean()","df['bill'] = df['bill'].fillna(m)"],'Fill with median':["df['bill'].isna().sum()","m = df['bill'].median()","df['bill'] = df['bill'].fillna(m)"]},
+ why:'Most calculations and models cannot use “unknown”. Dropping loses information, while filling adds a guess. You choose the smaller harm.',use:'Drop when gaps are very few and random. Use the median for numbers with extremes. For categories, use the most common value or a new “Unknown” group.',oops:'Filling with 0 without thinking. A missing bill is not a free coffee, and zeros will drag your average down.',
+ rev:'Find gaps, ask why, then drop or fill. The median is safer than the mean when there are extremes.',
+ ask:['Salaries are mostly ₹30,000, but a few are in crores. What should you use to fill the gaps?',['Median','Mean','Zero'],'The few huge salaries pull the mean up, but not the median.']},
+{id:'pandas-dup',t:'Duplicates',like:'At a wedding gate, the host ticks off names on a list. If “Asha” arrives twice, the second entry is stopped. But if someone says “asha k.”, the host may not realise it is <b>the same person</b>. Computers are even stricter: one extra space makes it a stranger.',
+ h:285,v:{'Exact copies':dupFrames('exact'),'Match on phone':dupFrames('phone')},code:{'Exact copies':['df = df.drop_duplicates()'],'Match on phone':["df['name'] = df['name'].str.strip().str.title()","df = df.drop_duplicates(subset=['phone'])"]},why:'By default, a row is a duplicate only if <b>every</b> column matches. With subset, you decide which columns identify a person or order.',use:'After joining files, after collecting forms, and before any counting or adding.',oops:'Deleting repeats that are real. Two coffees at the same price on the same day may be two genuine orders. Use an order id to be sure.',
+ rev:'Tidy the text first, then choose which columns make a row unique. Keep the first by default.',
+ ask:['“Ravi” and “ravi ” are in the name column. Will drop_duplicates() treat them as the same?',['No, the text is different','Yes, always','Only on Mondays'],'The small letter and the extra space make them different text. Clean the text first.']},
+{id:'pandas-outlier',t:'Outliers',like:'Ten friends in a café earn about the same. Then a <b>billionaire walks in</b>. Suddenly the “average” person in the room is a millionaire, though nobody’s life has changed. One extreme value can make an average tell a silly story.',
+ h:270,v:{'How one value pulls the mean':pullFrames,'Finding outliers with fences':iqrFrames},code:{'Finding outliers with fences':["q1 = df['bill'].quantile(0.25)","q3 = df['bill'].quantile(0.75)",'gap = 1.5 * (q3 - q1)',"odd = df[(df['bill'] < q1 - gap) | (df['bill'] > q3 + gap)]"]},why:'The box uses the middle half of the data, so the extreme values cannot influence the rule that judges them.',use:'Before reporting any average, and before training models that are sensitive to extremes, such as linear regression.',oops:'Deleting every outlier automatically. In fraud detection, the outliers are exactly what you are looking for.',
+ rev:'Outliers pull the mean, not the median. Flag them with fences, then investigate. Don’t delete blindly.',
+ ask:['The mean bill is ₹900 and the median is ₹200. What is likely?',['A few very large bills are pulling the mean up','Most people pay ₹900','The data has no outliers'],'A big gap between mean and median is a classic sign of extreme values.']},
+{id:'pandas-merge',t:'merge',like:'A waiter’s slip says “2 coffees”. To make the bill, the cashier looks up “coffee” on the <b>menu</b> and copies the price. They do it again for each line. merge is that cashier, working through the whole slip.',
+ h:370,v:{left:mergeFrames('left'),inner:mergeFrames('inner'),outer:mergeFrames('outer')},code:Object.fromEntries(['left','inner','outer'].map(h=>[h,["# 'item' is in both tables",`orders.merge(menu, on='item', how='${h}')`]])),why:'It is the same idea as an SQL join. The <b>on</b> column finds partners and <b>how</b> decides what happens to those without one.',use:'Whenever useful columns live in different files: prices, customer details, city names.',oops:'Merging when the lookup table has the same key twice. Each match makes a copy, so orders get double-counted. Adding validate=\'many_to_one\' makes pandas stop and warn you.',
+ rev:'Look up the key, copy the columns. left keeps your main table whole. Check for new NaNs.',
+ ask:['After a left merge, some prices are NaN. What does it tell you?',['Those items were not found in the menu','Those items are free','The merge crashed'],'No partner was found for that key. Check for missing items or spelling differences.']},
+{id:'pandas-groupby',t:'groupby',like:'A teacher has a stack of answer sheets from three classes. <b>Split</b> them into three piles. <b>Apply</b> the same job to each pile, such as finding the average. <b>Combine</b> the three answers on one notice. That is groupby.',
+ h:370,v:{'sum()':pdGroup('sum'),'mean()':pdGroup('mean'),'count()':pdGroup('count'),'max()':pdGroup('max')},code:{'sum()':pdCode('sum'),'mean()':pdCode('mean'),'count()':pdCode('count'),'max()':pdCode('max')},why:'You say what to do once, and it is repeated for every group. Only the “apply” step changes between sum, mean, count and max.',use:'For any “per” question: sales per category, average bill per customer, biggest order per day.',oops:'Forgetting rows whose group is missing. By default, groupby quietly leaves out rows where the category is NaN. Use dropna=False to see them.',
+ rev:'Split into groups, apply one job to each, combine the answers into a small table.',
+ ask:['What does groupby(\'category\') alone give you, before .sum()?',['Rows arranged into groups, with nothing calculated yet','The final totals','A sorted table'],'It only does the split. You still have to say what to apply.']},
+{id:'pandas-transform',t:'Summary or transform',like:'After a match, you can print <b>one scorecard per team</b>, or write the team’s score <b>on every player’s shirt</b>. The first is a groupby summary. The second is transform: the same calculation, but every player still stands on the field.',
+ h:330,f:keepFrames(['Summary: sum()','transform(\'sum\')',0,1]),code:["df.groupby('category')['amount'].sum()","df.groupby('category')['amount'].transform('sum')"],why:'transform sends each group’s answer back to the rows it came from, so the result lines up with your original table.',use:'Share of group total, difference from the group average, or filling gaps with each group’s own median. It is the Pandas version of an SQL window function.',oops:'Trying to paste a 3-row summary into a 6-row table. The sizes do not match, and that is precisely the problem transform solves.',
+ rev:'A summary gives one row per group. transform keeps every row and writes the group’s answer on it.',
+ ask:['You want to add a column “average bill of this customer’s city” to every row. Which do you use?',['transform','a plain groupby summary','drop_duplicates'],'Every row must stay, with the group’s answer written on it.']}],
+quiz:[['What does NaN mean?',['The value is not known','The value is zero','The value is text'],'It marks a gap. Treating it as zero would change your averages.','pandas-missing'],
+['Bills are 100, 110, 120 and 5000, with some gaps. Which filler is most typical?',['Median','Mean','Maximum'],'The 5000 pulls the mean far away from a normal bill.','pandas-missing'],
+['Same person, but the name is typed three ways. What is the best way to remove copies?',['Clean the text, then match on a reliable column like phone','drop_duplicates() with no changes','Delete all three'],'Pick columns that truly identify a person.','pandas-dup'],
+['You found a ₹50,000 bill in a small café. What should you do first?',['Find out what it is','Delete it','Change it to the average'],'It may be a typo, a wedding order or a very good customer.','pandas-outlier'],
+['Which measure barely moves when one value becomes huge?',['Median','Mean','Sum'],'The median only cares about who stands in the middle.','pandas-outlier'],
+['You want every order kept, with menu prices added where possible. Which merge?',["how='left'","how='inner'","how='right'"],'With orders on the left, a left merge keeps them all.','pandas-merge'],
+['What are the three stages of groupby, in order?',['Split, apply, combine','Combine, split, apply','Merge, sort, drop'],'Make the piles, do the job on each pile, and collect the answers.','pandas-groupby'],
+['A table has 600 rows and 4 categories. How many values does transform(\'sum\') return?',['600','4','2,400'],'transform gives one value for every original row.','pandas-transform'],
+['df.sum(axis=0) walks…',['down each column','across each row','diagonally'],'It squeezes the rows together, giving one total per column.','pandas-df']],
+gloss:[['Apply','The groupby stage where the same job is done on each group.','pandas-groupby'],['Axis','The direction of a calculation: 0 goes down, 1 goes across.','pandas-df'],['DataFrame','A Pandas table with rows and named columns.','pandas-df'],['drop_duplicates()','Removes repeated rows and keeps the first by default.','pandas-dup'],['dropna()','Removes rows that contain gaps.','pandas-missing'],['Duplicate','A row that repeats something already recorded.','pandas-dup'],['fillna()','Replaces gaps with a value you choose.','pandas-missing'],['Fences (IQR rule)','Limits placed 1.5 box-widths outside the middle half of the data.','pandas-outlier'],['groupby()','Splits a table into groups so that you can summarise each one.','pandas-groupby'],['Imputation','The formal name for filling gaps with sensible guesses.','pandas-missing'],['isna()','Marks which cells are missing.','pandas-missing'],['Mean','The total shared equally. Easily pulled by extremes.','pandas-outlier'],['Median','The middle value when everything is lined up.','pandas-outlier'],['merge()','Joins two DataFrames using a shared column.','pandas-merge'],['NaN','How Pandas shows a missing value.','pandas-missing'],['Outlier','A value far away from the rest.','pandas-outlier'],['subset','The columns used to decide whether two rows are the same.','pandas-dup'],['transform()','Calculates per group but returns a value for every row.','pandas-transform']]});
+/* ================= player ================= */
+const NS='http://www.w3.org/2000/svg',el=(t,p)=>{const e=document.createElementNS(NS,t);p&&p.append(e);return e};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)'),NUM=['x','y','w','h','r','x2','y2','o'];
+let playing=null;
+function setText(t,s,fs){s=String(s);t.textContent='';const l=s.split('\n');if(fs)t.style.fontSize=fs+'px';if(l.length<2){t.textContent=s;return}
+ l.forEach((v,i)=>{const n=el('tspan',t);n.textContent=v;n.setAttribute('x',0);n.setAttribute('dy',i?20:-(l.length-1)*10)})}
+function board(svg){const live=new Map();let raf=0;
+ const make=n=>{const g=el(n.k==='t'?'text':n.k==='l'?'line':n.k==='y'?'polyline':'g');const o={g,k:n.k};if(n.k==='b')o.s=el('rect',g),o.s.setAttribute('rx',5);if(n.k==='c')o.s=el('circle',g);if('bc'.includes(n.k))o.t=el('text',g);if(n.k==='t')o.t=g;return o};
+ const draw=o=>{const c=o.cur,g=o.g,S=(e,a)=>{for(const k in a)e.setAttribute(k,a[k])};g.setAttribute('opacity',c.o);
+  if(o.k==='l')S(g,{x1:c.x,y1:c.y,x2:c.x2,y2:c.y2});else if(o.k==='y')S(g,{points:c.pts.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')});
+  else{g.setAttribute('transform',`translate(${c.x.toFixed(2)} ${c.y.toFixed(2)})`);if(o.k==='b'){S(o.s,{width:Math.max(0,c.w),height:Math.max(0,c.h)});o.t.setAttribute('transform',`translate(${c.w/2} ${c.h/2+1})`)}if(o.k==='c')S(o.s,{r:c.r})}};
+ return(nodes,ms)=>{cancelAnimationFrame(raf);if(still.matches)ms=0;const ids=new Set(),jobs=[];let ref=svg.firstChild;
+  for(const n of nodes){ids.add(n.id);let o=live.get(n.id);const to={};NUM.forEach(k=>{if(n[k]!=null)to[k]=n[k]});if(to.o==null)to.o=1;if(n.pts)to.pts=n.pts;
+   if(!o){o=make(n);o.cur={...to,o:ms?0:to.o};if(n.from&&ms){o.cur.x=n.from[0];o.cur.y=n.from[1]}live.set(n.id,o)}
+   if(o.g===ref)ref=ref.nextSibling;else svg.insertBefore(o.g,ref);
+   o.g.setAttribute('class',n.c||'');if(n.ar)o.g.setAttribute('marker-end','url(#ar)');if(o.t&&o.txt!==n.t){setText(o.t,n.t??'',n.fs);o.txt=n.t}
+   jobs.push([o,{...o.cur},to])}
+  for(const[id,o]of live)if(!ids.has(id))jobs.push([o,{...o.cur},{o:0},id]);
+  const t0=performance.now(),step=t=>{const p=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1,e=p<.5?2*p*p:1-(2-2*p)**2/2;
+   for(const[o,a,b,id]of jobs){for(const k in b)o.cur[k]=k==='pts'?b.pts.map((q,i)=>q.map((v,j)=>a.pts[i][j]+(v-a.pts[i][j])*e)):a[k]+(b[k]-a[k])*e;draw(o);if(id&&p===1){o.g.remove();live.delete(id)}}
+   if(p<1)raf=requestAnimationFrame(step)};step(t0)}}
+function mount(fig,tp){const vs=tp.v?Object.keys(tp.v):null,svg=$('svg',fig),show=board(svg),btn=n=>$(`[data-b=${n}]`,fig),rg=$('input',fig),pre=$('pre',fig),sp=$('select',fig);
+ let vi=vs?.[0],fr,i=0,timer=0;const wait=()=>(1500+fr[i].cap.replace(/<[^>]+>/g,'').length*42)/sp.value;
+ const api={stop(){clearTimeout(timer);if(playing===api)playing=null;btn('play').textContent=i>=fr.length-1?'Play again':'Play all'}};
+ const go=(n,quick)=>{i=Math.max(0,Math.min(fr.length-1,n));show(fr[i].nodes,quick?0:650/sp.value);$('.cap',fig).innerHTML=fr[i].cap;$('.n',fig).textContent=`Step ${i+1} of ${fr.length}`;rg.value=i;rg.setAttribute('aria-valuetext',`Step ${i+1} of ${fr.length}`);btn('prev').disabled=!i;btn('next').disabled=i===fr.length-1;
+  const h=[tp.hlf?tp.hlf[i]:fr[i].hl].flat();$$('span',pre).forEach((s,j)=>s.classList.toggle('on',h.includes(j)));if(playing!==api)btn('play').textContent=i===fr.length-1?'Play again':'Play all'};
+ const tick=()=>{timer=setTimeout(()=>{if(i>=fr.length-1)return api.stop();go(i+1);if(i>=fr.length-1)api.stop();else tick()},wait())};
+ const play=()=>{if(playing===api)return api.stop();playing?.stop();playing=api;if(i>=fr.length-1)go(0);btn('play').textContent='Pause';tick()};
+ const move=n=>{api.stop();go(n)};
+ const load=k=>{fr=(vs?tp.v[k]:tp.f)();rg.max=fr.length-1;const c=vs&&tp.code?.[k]||(Array.isArray(tp.code)?tp.code:null);pre.hidden=!c;pre.innerHTML='';c?.forEach(l=>{const s=document.createElement('span');s.textContent=l;pre.append(s)});$$('.vs button',fig).forEach(b=>b.setAttribute('aria-pressed',b.textContent===k))};
+ $$('.vs button',fig).forEach(b=>b.onclick=()=>{api.stop();load(vi=b.textContent);go(0)});
+ btn('play').onclick=play;btn('prev').onclick=()=>move(i-1);btn('next').onclick=()=>move(i+1);btn('again').onclick=()=>move(0);rg.oninput=()=>move(+rg.value);
+ sp.onchange=()=>{if(playing===api){clearTimeout(timer);tick()}};
+ const big=on=>{fig.classList.toggle('big',on);document.body.classList.toggle('lock',on);btn('big').textContent=on?'Close big view':'Big view';if(on){fig.setAttribute('role','dialog');fig.setAttribute('aria-modal','true');fig.setAttribute('aria-label',tp.t)}else['role','aria-modal','aria-label'].forEach(a=>fig.removeAttribute(a));btn('big').focus()};
+ btn('big').onclick=()=>big(!fig.classList.contains('big'));
+ fig.addEventListener('keydown',e=>{const isBig=fig.classList.contains('big');if(e.key==='Escape'&&isBig)big(false);
+  if(e.key==='Tab'&&isBig){const f=$$('button:not(:disabled),input,select',fig),a=document.activeElement;if(!e.shiftKey&&a===f.at(-1)){e.preventDefault();f[0].focus()}else if(e.shiftKey&&a===f[0]){e.preventDefault();f.at(-1).focus()}}
+  if(e.target.matches('input,select'))return;if(e.key==='ArrowRight'){e.preventDefault();move(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();move(i-1)}});
+ load(vi);go(0,true)}
+/* ================= questions ================= */
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function ask(box,q,opts,why,done){box.innerHTML=`<p class="q">${q}</p><div class="opts"></div><p class="fb" role="status"></p>`;const o=$('.opts',box);
+ mix(opts).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{const ok=t===opts[0];$$('button',o).forEach(x=>{x.disabled=true;if(x.textContent===opts[0])x.classList.add('yes')});if(!ok)b.classList.add('no');$('.fb',box).innerHTML=`<b>${ok?'Correct.':'Not quite.'}</b> ${why}`;done?.(ok)};o.append(b)})}
+function quiz(box,tab){const qs=mix(tab.quiz);let n=0,score=0,miss=[];const name=id=>tab.topics.find(t=>t.id===id).t;
+ const next=()=>{if(n===qs.length){box.innerHTML=`<p class="score">${score} / ${qs.length}</p><p>${miss.length?'Good effort. These topics are worth another look:':'Full marks! You have understood this tab well.'}</p><div class="foot">${[...new Set(miss)].map(id=>`<a class="btn jump" href="#${id}" style="background:var(--sun)">${name(id)}</a>`).join('')}</div><div class="foot"><button class="btn main" type="button">Try again</button></div>`;$('button',box).onclick=()=>quiz(box,tab);return}
+  const q=qs[n];box.innerHTML=`<div class="meter"><i style="width:${n/qs.length*100}%"></i></div><p>Question ${n+1} of ${qs.length}</p><div class="ask"></div><div class="foot"></div>`;
+  ask($('.ask',box),q[0],q[1],q[2],ok=>{ok?score++:miss.push(q[3]);const f=$('.foot',box);f.innerHTML=`<button class="btn main" type="button">${n===qs.length-1?'See my score':'Next question'}</button>${ok?'':`<a class="btn jump" href="#${q[3]}">Go to “${name(q[3])}”</a>`}`;$('button',f).onclick=()=>{n++;next();$('button',box)?.focus({preventScroll:true})}})};next()}
+/* ================= model chooser ================= */
+const PICK={s:['Do your past examples include the answer you want to predict?',['Yes, we have the answers','n'],['No, we have no answers','C']],n:['What does the answer look like?',['A number, like 45 cups','N'],['A category, like yes or no','k']],k:['Must you explain each decision simply?',['Yes, people will ask why','T'],['No, better predictions matter more','R']],
+ C:['Clustering','Let k-means find groups, then name them yourself.','ml-cluster'],N:['Regression','Start with a straight line as your baseline.','ml-regression'],T:['A small decision tree','You can read it aloud as simple rules.','ml-tree'],R:['A random forest','Many trees voting are usually steadier than one. Compare it with a single tree first.','ml-forest']};
+function chooser(box){const go=(k,trail)=>{const p=PICK[k],end=p.length===3&&typeof p[1]==='string';box.innerHTML=`<h3>Try it: which model fits your question?</h3>${trail.map(t=>`<p>${t}</p>`).join('')}`+(end?`<div class="res"><p><b>${p[0]}.</b> ${p[1]} <a class="jump" href="#${p[2]}">See how it works</a></p></div><button class="btn main" type="button">Start again</button>`:`<p class="q"><b>${p[0]}</b></p><div class="opts">${p.slice(1).map(o=>`<button type="button">${o[0]}</button>`).join('')}</div>`);
+ if(end)$('button',box).onclick=()=>go('s',[]);else $$('button',box).forEach((b,i)=>b.onclick=()=>go(p[i+1][1],[...trail,`${p[0]} <b>${p[i+1][0]}.</b>`]))};go('s',[])}
+/* ================= page ================= */
+$('.tabs').innerHTML=TABS.map(t=>`<a role="tab" class="${t.id}" id="tab-${t.id}" href="#${t.id}" aria-controls="${t.id}">${t.name}</a>`).join('');
+const figure=t=>`<figure><div class="fh"><div class="vs" role="group" aria-label="Choose a version">${t.v?Object.keys(t.v).map(k=>`<button type="button">${k}</button>`).join(''):`<h3 style="margin:0">Watch it happen</h3>`}</div><button class="btn" type="button" data-b="big" style="background:var(--cell)">Big view</button></div>
+<div class="stage"><svg viewBox="0 0 700 ${t.h}" role="img" aria-label="Animation: ${t.t}. The caption describes each step."></svg></div><p class="swipe">Swipe the picture sideways to see all of it.</p>${t.hint?`<p style="margin:10px 4px 0">${t.hint}</p>`:''}
+<div class="say"><p class="cap" aria-live="polite"></p><pre></pre></div>
+<div class="ctl"><button class="btn main" type="button" data-b="play">Play all</button><button class="btn" type="button" data-b="prev">Back</button><button class="btn" type="button" data-b="next">Next</button><button class="btn" type="button" data-b="again">Restart</button><input type="range" id="${t.id}-step" min="0" value="0" step="1" aria-label="Step"><span class="n"></span><select id="${t.id}-speed" aria-label="Speed"><option value=".5">Slow</option><option value="1" selected>Normal</option><option value="1.75">Fast</option></select></div></figure>`;
+$('main').innerHTML=TABS.map(t=>`<div class="${t.id}" id="${t.id}" role="tabpanel" aria-labelledby="tab-${t.id}" hidden><div class="intro"><div class="wrap"><h2>${t.h}</h2><p>${t.lead}</p></div></div>
+<div class="wrap cols"><nav class="idx" aria-label="Index of ${t.name}"><ol>${t.topics.map(p=>`<li><a href="#${p.id}">${p.t}</a></li>`).join('')}<li class="end"><a href="#${t.id}-quiz">Quiz</a></li><li><a href="#${t.id}-revise">Quick revision</a></li><li><a href="#${t.id}-glossary">Glossary</a></li></ol></nav><div>
+${t.topics.map(p=>`<section class="top" id="${p.id}"><h2>${p.t}</h2><div class="like"><h3>Picture this</h3><p>${p.like}</p></div>${figure(p)}${p.pick?'<div class="pick"></div>':''}
+<div class="three"><div><h3>Why it works</h3><p>${p.why}</p></div><div><h3>Use it when</h3><p>${p.use}</p></div><div class="oops"><h3>Common mistake</h3><p>${p.oops}</p></div></div><h3>Quick check</h3><div class="ask"></div></section>`).join('')}
+<section class="top" id="${t.id}-quiz"><h2>Quiz</h2><p>${t.quiz.length} questions on this tab. After each answer you will see why.</p><div class="quiz"></div></section>
+<section class="top" id="${t.id}-revise"><h2>Quick revision</h2><p>The whole tab at a glance. Click any card to go back to that topic.</p><div class="rev">${t.topics.map(p=>`<a class="jump" href="#${p.id}"><h3>${p.t}</h3><p>${p.rev}</p><span>Go to topic</span></a>`).join('')}</div></section>
+<section id="${t.id}-glossary"><h2>Glossary</h2><p>Click a word to see it explained in its topic.</p><input class="find" id="${t.id}-find" type="search" placeholder="Search a word" aria-label="Search the glossary"><dl>${[...t.gloss].sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<div><dt><a class="jump" href="#${g[2]}">${g[0]}</a></dt><dd>${g[1]}</dd></div>`).join('')}</dl><p class="none" hidden>No word matches your search.</p></section>
+</div></div></div>`).join('');
+TABS.forEach(t=>{t.topics.forEach(p=>{const s=document.getElementById(p.id);mount($('figure',s),p);ask($(':scope>.ask',s),...p.ask);if(p.pick)chooser($('.pick',s))});const r=document.getElementById(t.id);quiz($('.quiz',r),t);
+ $('.find',r).oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;$$('dl div',r).forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);n+=!d.hidden});$('.none',r).hidden=n>0}});
+/* navigation: #sql opens a tab, #sql-joins opens a topic */
+let cur='',spot=null;const back=$('#back');
+function go(id,smooth){const e=document.getElementById(id),t=TABS.find(t=>id===t.id||id.startsWith(t.id+'-'))||TABS[0],changed=cur!==t.id;
+ if(changed){playing?.stop();cur=t.id;TABS.forEach(x=>{const on=x===t,a=$('#tab-'+x.id);document.getElementById(x.id).hidden=!on;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;if(on){const b=a.parentNode;b.scrollLeft=a.offsetLeft-b.offsetLeft-20}})}
+ if(e&&id)window.scrollTo({top:id===t.id?Math.min(scrollY,$('.hero').offsetHeight):e.getBoundingClientRect().top+scrollY-84,behavior:changed||!smooth||still.matches?'instant':'smooth'})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();const id=a.getAttribute('href').slice(1);
+ if(a.matches('.jump')){spot=[cur,scrollY,a];back.hidden=false}else{spot=null;back.hidden=true}
+ try{history.pushState(null,'','#'+id)}catch{}go(id,true);const h=document.getElementById(id);if(h&&a.matches('.jump')){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}});
+back.onclick=()=>{if(!spot)return;const[t,y,a]=spot;go(t);window.scrollTo({top:y,behavior:'instant'});try{history.replaceState(null,'','#'+t)}catch{}if(a.isConnected)a.focus({preventScroll:true});spot=null;back.hidden=true};
+$('.tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const l=$$('.tabs a');const n=l[(l.indexOf(document.activeElement)+d+l.length)%l.length];n.focus();n.click()});
+const sync=()=>go(location.hash.slice(1),false);addEventListener('popstate',sync);addEventListener('hashchange',sync);if(!location.hash)go('');else sync();
+const links=new Map($$('.idx a').map(a=>[a.hash.slice(1),a]));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.idx a.on').forEach(a=>a.classList.remove('on'));links.get(e.target.id)?.classList.add('on')}}),{rootMargin:'-20% 0px -70% 0px'});
+$$('main section').forEach(s=>spy.observe(s));
+/* theme */
+const root=document.documentElement,tb=$('#theme'),dq=matchMedia('(prefers-color-scheme:dark)'),dark=()=>root.dataset.theme?root.dataset.theme==='dark':dq.matches,lab=()=>tb.textContent=dark()?'Light mode':'Dark mode';
+try{const s=localStorage.getItem('cafe-theme');if(s)root.dataset.theme=s}catch{}
+tb.onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('cafe-theme',root.dataset.theme)}catch{}lab()};lab();dq.addEventListener('change',lab);new MutationObserver(lab).observe(root,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
