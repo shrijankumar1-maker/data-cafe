@@ -97,13 +97,17 @@ body.lock{overflow:hidden}
 .quiz{background:var(--panel);border-radius:22px;padding:24px;min-height:330px}
 .quiz .ask{border:0;padding:0}.quiz .foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
 .score{font:800 64px/1 "Baloo 2",ui-rounded,system-ui,sans-serif;margin:0 0 8px}
-.rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
 .rev a{text-decoration:none;background:var(--panel);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;border:2px solid transparent}
 .rev a:hover{border-color:var(--ink)}.rev p{margin:0;font-size:16px;flex:1}.rev span{font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .find{width:100%;max-width:420px;height:48px;border-radius:99px;border:2px solid var(--line);background:var(--cell);padding:0 20px;font-size:16px;margin-bottom:12px}
 dl{margin:0;columns:2;column-gap:40px}
 dl div{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
-dt a{font-weight:800;text-underline-offset:3px}dd{margin:0;font-size:16px}
+dt{font-weight:800}.fx{display:block;font-weight:700;color:var(--d)}.ez{display:block;color:var(--soft)}
+.def{border:2px solid var(--k);border-radius:18px;padding:16px 20px;margin:0 0 18px}.def p{margin:0;font-size:18px;max-width:76ch}
+.terms{margin-bottom:28px}.terms dl{border-top:1px solid var(--line)}
+.rev p.rm{flex:0 1 auto;margin:6px 0}
+dt a{text-underline-offset:3px}dd{margin:0;font-size:16px}
 #back{position:fixed;right:16px;bottom:18px;z-index:30;background:var(--ink);color:var(--bg);box-shadow:0 4px 0 light-dark(#0003,#0008)}
 .pick{background:var(--panel);border-radius:22px;padding:20px 22px;margin-bottom:24px}
 .pick .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:10px 0}
@@ -232,7 +236,7 @@ const havingFrames=()=>{const doors=[B('d1',205,40,12,240,'','fb'),T('d1t',211,2
  F('Only Coffee and Cake get through. WHERE removes rows. HAVING removes groups.',[doors,r(2),tt(2)],0)]};
 
 const joinFrames=type=>()=>{const Lf=[[1,'Asha'],[2,'Ravi'],[3,'Meera']],Rt=[[101,1,'Coffee'],[102,1,'Cake'],[103,2,'Tea'],[104,9,'Coffee']];
- const kl=type==='LEFT'||type==='FULL',kr=type==='RIGHT'||type==='FULL',out=[];
+ const kl=type==='LEFT'||type==='FULL OUTER',kr=type==='RIGHT'||type==='FULL OUTER',out=[];
  const scene=(m={})=>{const n=[T('lt',95,20,'customers (left)','lg'),T('rt',540,20,'orders (right)','lg'),R('lh',20,36,[60,90],['cust_id','name'],'head'),R('rh',430,36,[64,68,88],['order','cust_id','item'],'head')];
   Lf.forEach((r,i)=>n.push(R('l'+i,20,64+i*32,[60,90],r,(m.l===i?'c hot':'cell'),{o:m.l!=null&&m.l!==i?.45:1})));
   Rt.forEach((r,i)=>n.push(R('q'+i,430,64+i*32,[64,68,88],r,(m.r||[]).includes(i)?'c hot':'cell',{o:m.r&&!m.r.includes(i)?.45:1})));
@@ -245,7 +249,7 @@ const joinFrames=type=>()=>{const Lf=[[1,'Asha'],[2,'Ravi'],[3,'Meera']],Rt=[[10
  out.push(['Ravi','Tea','c',300]);f.push(F('Take Ravi, whose id is 2. One order matches, so one row comes out.',scene({l:1,r:[2]}),2));
  if(kl)out.push(['Meera','NULL','d',20]);f.push(F(kl?`Meera has never ordered. ${type} JOIN keeps every customer, so Meera stays and the missing item is written as <b>NULL</b>, meaning “nothing here”.`:`Meera has never ordered. ${type} JOIN does not promise to keep unmatched customers, so Meera <b>disappears</b> from the result.`,scene({l:2,r:[],note:kl?'No match, Meera kept':'No match, Meera dropped',nc:kl?'goodt lg':'badt lg'}),1));
  if(kr)out.push(['NULL','Coffee','e',480]);f.push(F(kr?`Order 104 belongs to customer 9, who is not in our list. ${type} JOIN keeps every order, so the name becomes <b>NULL</b>.`:`Order 104 belongs to customer 9, who is not in our list. ${type} JOIN does not keep unmatched orders, so it is left out.`,scene({r:[3],note:kr?'No customer, order kept':'No customer, order dropped',nc:kr?'goodt lg':'badt lg'}),2));
- f.push(F({INNER:'INNER JOIN keeps <b>only the pairs</b>. Anyone without a partner on the other side is out.',LEFT:'LEFT JOIN keeps <b>everyone on the left</b>, with or without a partner.',RIGHT:'RIGHT JOIN keeps <b>everyone on the right</b>. It is a LEFT JOIN seen from the other side.',FULL:'FULL JOIN keeps <b>everyone from both sides</b> and marks every gap with NULL.'}[type],scene(),[0,1]));return f};
+ f.push(F({INNER:'INNER JOIN keeps <b>only the pairs</b>. Anyone without a partner on the other side is out.',LEFT:'LEFT JOIN keeps <b>everyone on the left</b>, with or without a partner.',RIGHT:'RIGHT JOIN keeps <b>everyone on the right</b>. It is a LEFT JOIN seen from the other side.','FULL OUTER':'FULL OUTER JOIN keeps <b>everyone from both sides</b> and marks every gap with NULL.'}[type],scene(),[0,1]));return f};
 
 const fanFrames=()=>{const ord=[['1',300],['2',100]],it=[['1','Coffee'],['1','Cake'],['2','Tea']];
  const top=(m)=>[T('lt',90,20,'orders','lg'),R('lh',20,36,[60,80],['order','bill'],'head'),ord.map((r,i)=>R('l'+i,20,64+i*30,[60,80],r,i?'b':'a')),
@@ -321,9 +325,9 @@ TABS.push({id:'sql',name:'SQL for analysis',h:'Ask your tables good questions',l
  rev:'WHERE filters rows before grouping. HAVING filters groups after grouping.',
  ask:['You want customers who placed more than 3 orders. Where does that condition go?',['HAVING','WHERE','ORDER BY'],'“More than 3 orders” is a fact about a customer’s whole group of rows, so it needs HAVING.']},
 {id:'sql-joins',t:'Joins',like:'You have a guest list and a pile of gifts with names on them. Matching each gift to its guest is a join. The <b>type of join</b> only answers one question: what do you do with guests who brought no gift, and gifts with no guest?',
- h:420,v:{INNER:joinFrames('INNER'),LEFT:joinFrames('LEFT'),RIGHT:joinFrames('RIGHT'),FULL:joinFrames('FULL')},code:Object.fromEntries(['INNER','LEFT','RIGHT','FULL'].map(t=>[t,['SELECT c.name, o.item','FROM customers c',`${t} JOIN orders o`,'  ON c.cust_id = o.cust_id;']])),
+ h:420,v:{INNER:joinFrames('INNER'),LEFT:joinFrames('LEFT'),RIGHT:joinFrames('RIGHT'),'FULL OUTER':joinFrames('FULL OUTER')},code:Object.fromEntries(['INNER','LEFT','RIGHT','FULL OUTER'].map(t=>[t,['SELECT c.name, o.item','FROM customers c',`${t} JOIN orders o`,'  ON c.cust_id = o.cust_id;']])),
  why:'Data is stored in separate tables so that nothing is written twice. The key column lets SQL put the pieces back together when needed.',use:'INNER when you want only complete pairs. LEFT when nobody on your main list may go missing, such as “all customers, even those with no orders”.',oops:'Using LEFT JOIN and then filtering the right table in WHERE. The NULL rows fail that filter, so your LEFT JOIN quietly behaves like an INNER JOIN.',
- rev:'INNER keeps pairs. LEFT keeps all of the left. RIGHT keeps all of the right. FULL keeps everyone. Gaps become NULL.',
+ rev:'INNER keeps pairs. LEFT keeps all of the left. RIGHT keeps all of the right. FULL OUTER keeps everyone. Gaps become NULL.',
  ask:['You need a list of all customers, including those who never ordered. Customers is the left table. Which join?',['LEFT JOIN','INNER JOIN','RIGHT JOIN'],'LEFT JOIN keeps every customer. Those without orders show NULL on the order side.']},
 {id:'sql-fanout',t:'The double-counting trap',like:'Two friends share one ₹300 bill. You ask each of them, “How much was the bill?” Both say 300. If you add the answers you get 600, though the café earned only 300. Joins can make your data <b>repeat itself</b> in the same way.',
  h:320,f:fanFrames,code:['SELECT SUM(o.bill)','FROM orders o','JOIN items i ON i.order_no = o.order_no;'],
@@ -681,6 +685,181 @@ quiz:[['What does NaN mean?',['The value is not known','The value is zero','The 
 ['A table has 600 rows and 4 categories. How many values does transform(\'sum\') return?',['600','4','2,400'],'transform gives one value for every original row.','pandas-transform'],
 ['df.sum(axis=0) walks…',['down each column','across each row','diagonally'],'It squeezes the rows together, giving one total per column.','pandas-df']],
 gloss:[['Apply','The groupby stage where the same job is done on each group.','pandas-groupby'],['Axis','The direction of a calculation: 0 goes down, 1 goes across.','pandas-df'],['DataFrame','A Pandas table with rows and named columns.','pandas-df'],['drop_duplicates()','Removes repeated rows and keeps the first by default.','pandas-dup'],['dropna()','Removes rows that contain gaps.','pandas-missing'],['Duplicate','A row that repeats something already recorded.','pandas-dup'],['fillna()','Replaces gaps with a value you choose.','pandas-missing'],['Fences (IQR rule)','Limits placed 1.5 box-widths outside the middle half of the data.','pandas-outlier'],['groupby()','Splits a table into groups so that you can summarise each one.','pandas-groupby'],['Imputation','The formal name for filling gaps with sensible guesses.','pandas-missing'],['isna()','Marks which cells are missing.','pandas-missing'],['Mean','The total shared equally. Easily pulled by extremes.','pandas-outlier'],['Median','The middle value when everything is lined up.','pandas-outlier'],['merge()','Joins two DataFrames using a shared column.','pandas-merge'],['NaN','How Pandas shows a missing value.','pandas-missing'],['Outlier','A value far away from the rest.','pandas-outlier'],['subset','The columns used to decide whether two rows are the same.','pandas-dup'],['transform()','Calculates per group but returns a value for every row.','pandas-transform']]});
+/* ================= formal definitions: d = the topic, t = [term, definition, optional formula or example] ================= */
+const DEF={
+'sql-order':{d:'The <b>logical order of execution</b> is the sequence in which the clauses of an SQL query are evaluated: FROM (with joins), WHERE, GROUP BY, HAVING, SELECT, ORDER BY. It is different from the order in which they are written.',t:[
+['Query','A statement written in SQL that requests data from one or more tables.'],
+['Clause','A named part of a query, such as FROM or WHERE, that performs one specific job.'],
+['FROM','The clause that names the table or tables the data is read from.'],
+['SELECT','The clause that specifies which columns or calculated values appear in the result.'],
+['ORDER BY','The clause that sorts the result by one or more columns, ascending (ASC) by default or descending (DESC).'],
+['Result set','The table of rows and columns that a query returns.']]},
+'sql-groupby':{d:'<b>GROUP BY</b> is an SQL clause that collects rows with the same values in the chosen column or columns into groups, so that an aggregate function can return one summary row for each group.',t:[
+['Aggregate function','A function that takes many rows as input and returns a single value, such as SUM, COUNT, AVG, MIN or MAX.'],
+['Group','The set of all rows that share the same value in the grouping column.'],
+['COUNT(*)','Returns the number of rows, including rows that contain NULLs. COUNT(column) counts only the non-NULL values.'],
+['SUM and AVG','SUM returns the total and AVG the arithmetic mean of a numeric column. Both ignore NULLs.']]},
+'sql-having':{d:'<b>WHERE</b> is a clause that filters individual rows before grouping. <b>HAVING</b> is a clause that filters groups after grouping, usually with a condition on an aggregate value.',t:[
+['WHERE','A clause that keeps only the rows for which a condition is true. It is applied before GROUP BY and cannot contain aggregate functions.'],
+['HAVING','A clause that keeps only the groups for which a condition is true. It is applied after GROUP BY and can contain aggregate functions.'],
+['Condition (predicate)','An expression that is evaluated as true, false or unknown, such as amount > 50.']]},
+'sql-joins':{d:'A <b>join</b> is an operation that combines rows from two tables based on a related column, using a condition that says which rows match.',t:[
+['INNER JOIN','Returns only the rows that have matching values in both tables.'],
+['LEFT JOIN','Returns all rows from the left table and the matching rows from the right table. Where there is no match, the right-side columns are NULL.'],
+['RIGHT JOIN','Returns all rows from the right table and the matching rows from the left table. Where there is no match, the left-side columns are NULL.'],
+['FULL OUTER JOIN','Returns all rows from both tables, matched where possible, with NULLs where there is no match.'],
+['Outer join','A join that also keeps rows without a match. There are three types: LEFT, RIGHT and FULL OUTER JOIN. The word OUTER is optional in LEFT and RIGHT joins.'],
+['Primary key','A column, or set of columns, that uniquely identifies each row of a table. It cannot be NULL.'],
+['Foreign key','A column in one table that refers to the primary key of another table.'],
+['NULL','A special marker showing that a value is missing or unknown. It is not equal to zero, to an empty string, or even to another NULL.']]},
+'sql-fanout':{d:'<b>Join fan-out</b> is the increase in the number of rows that occurs when one row of a table matches several rows of another. Values from the “one” side are repeated, so aggregates calculated on them can be too high.',t:[
+['One-to-many relationship','A relationship in which one row of the first table can be linked to many rows of the second, such as one order with many items.'],
+['Cardinality','The type of relationship between two tables: one-to-one, one-to-many or many-to-many.'],
+['Granularity (grain)','What a single row of a table represents, such as one order or one item.'],
+['Fan-out','The multiplication of rows caused by joining across a one-to-many or many-to-many relationship.']]},
+'sql-window':{d:'A <b>window function</b> performs a calculation across a set of rows related to the current row and returns a value for every row, without combining the rows into one.',t:[
+['Window','The set of rows, related to the current row, that the function can see.'],
+['OVER','The keyword that makes a function a window function and defines its window.'],
+['PARTITION BY','The part of OVER that divides rows into independent groups. The calculation restarts in each partition.'],
+['Partition','One of the groups of rows created by PARTITION BY.']]},
+'sql-running':{d:'A <b>running total</b> is the cumulative sum of values from the first row up to the current row. A <b>moving average</b> is the mean of a fixed number of consecutive rows, recalculated as the window moves.',t:[
+['Window frame','The subset of the partition used for the current row, defined with ROWS or RANGE.'],
+['Running total','The sum of all values from the start of the partition up to and including the current row. Also called a cumulative sum.'],
+['Moving average','The mean of the current row and a fixed number of neighbouring rows. Also called a rolling average.'],
+['LAG','A window function that returns a value from a given number of rows before the current row (1 by default).'],
+['LEAD','A window function that returns a value from a given number of rows after the current row (1 by default).']]},
+'sql-rank':{d:'<b>Ranking functions</b> are window functions that assign a position number to each row within a partition, according to a specified order. They differ in how they treat ties.',t:[
+['ROW_NUMBER','Assigns a unique, consecutive number to each row. Tied rows get different numbers.','For 90, 80, 80, 70: 1, 2, 3, 4'],
+['RANK','Gives tied rows the same number and leaves a gap after the tie.','For 90, 80, 80, 70: 1, 2, 2, 4'],
+['DENSE_RANK','Gives tied rows the same number and leaves no gap after the tie.','For 90, 80, 80, 70: 1, 2, 2, 3'],
+['Tie','Two or more rows with the same value in the ordering column.'],
+['CTE','Common table expression: a named temporary result, defined using WITH, that exists only for the duration of one query.']]},
+'ml-types':{d:'<b>Supervised learning</b> trains a model on labelled data, so that it learns to predict the output for new inputs. <b>Unsupervised learning</b> finds patterns or structure in data that has no labels.',t:[
+['Machine learning','A field in which computers learn patterns from data and use them to make predictions or decisions, instead of following rules written by hand for each case.'],
+['Model','A mathematical representation of a pattern learned from data, used to turn inputs into predictions.'],
+['Feature','An input variable used by a model to make a prediction. Also called an independent variable.'],
+['Label','The known output value that a supervised model learns to predict. Also called the target or dependent variable.'],
+['Labelled data','Data in which every example comes with its correct output.']]},
+'ml-regression':{d:'<b>Regression</b> is a supervised learning method that predicts a continuous numeric value. <b>Linear regression</b> does this by fitting the straight line that minimises the sum of squared differences between actual and predicted values.',t:[
+['Best fit line','The line for which the sum of squared residuals is as small as possible. This approach is called least squares.'],
+['Residual','The difference between the actual value and the predicted value.','Residual = actual − predicted'],
+['Slope','The change in the predicted value when the input increases by one unit.'],
+['Intercept','The predicted value when the input is zero.'],
+['Logistic regression','A supervised classification method that estimates the probability that an example belongs to a class.'],
+['Extrapolation','Predicting outside the range of the data used for training. Such predictions are unreliable.']]},
+'ml-tree':{d:'A <b>decision tree</b> is a supervised learning model that makes predictions by splitting the data again and again using questions about the features, forming a tree-like structure. It can be used for both classification and regression.',t:[
+['Root node','The first question at the top of the tree, which applies to the whole dataset.'],
+['Internal node (decision node)','A node that tests a feature and splits the data into branches.'],
+['Leaf node','A final node that is not split further and holds the prediction.'],
+['Impurity','A measure of how mixed the classes are in a node. A node with only one class has zero impurity. Gini impurity and entropy are two common measures.'],
+['Maximum depth','A limit on the number of levels of questions in a tree, used to reduce overfitting.']]},
+'ml-forest':{d:'A <b>random forest</b> is an ensemble learning method that trains many decision trees on random samples of the data and features, then combines their outputs: by majority vote for classification, or by averaging for regression.',t:[
+['Ensemble learning','A technique that combines the predictions of several models to get a better result than a single model usually gives.'],
+['Bootstrap sample','A random sample of rows drawn with replacement, so the same row can be chosen more than once.'],
+['Bagging','Short for bootstrap aggregating: training models on different bootstrap samples and combining their predictions.'],
+['Majority voting','Choosing the class predicted by the largest number of models.']]},
+'ml-overfit':{d:'<b>Overfitting</b> occurs when a model learns the noise and details of the training data so closely that it performs poorly on new data. <b>Underfitting</b> occurs when a model is too simple to capture the underlying pattern, so it performs poorly even on the training data.',t:[
+['Generalisation','The ability of a model to perform well on data it has not seen before.'],
+['Noise','Random variation in data that does not represent the true pattern.'],
+['Bias','Error caused by a model being too simple. High bias leads to underfitting.'],
+['Variance','Error caused by a model being too sensitive to the particular training data. High variance leads to overfitting.'],
+['Bias–variance trade-off','The balance between a model that is too simple and one that is too complex. Reducing one kind of error often increases the other.']]},
+'ml-cluster':{d:'<b>Clustering</b> is an unsupervised learning task that groups similar data points together. <b>K-means</b> is a clustering algorithm that divides data into K groups by assigning each point to its nearest centroid and then updating the centroids until they stop changing.',t:[
+['Cluster','A group of data points that are more similar to each other than to points in other groups.'],
+['Centroid','The mean position of all the points in a cluster.'],
+['K','The number of clusters, chosen before the algorithm runs.'],
+['Convergence','The stage at which assignments no longer change and the algorithm stops.'],
+['Feature scaling','Bringing features to a similar range, so that no single feature dominates the distance calculation.']]},
+'ml-choose':{d:'<b>Model selection</b> is the process of choosing the most suitable model for a problem, based on the type of output required, the data available, performance on unseen data, and practical needs such as interpretability.',t:[
+['Regression','A supervised learning task in which the output is a continuous number.'],
+['Classification','A supervised learning task in which the output is a category or class.'],
+['Binary classification','Classification with exactly two possible classes, such as yes or no.'],
+['Baseline model','A simple model used as a reference point that other models should beat.'],
+['Interpretability','The degree to which a person can understand why a model made a particular prediction.']]},
+'metrics-matrix':{d:'A <b>confusion matrix</b> is a table that evaluates a classification model by comparing its predicted classes with the actual classes. For two classes it has four cells: true positives, false positives, false negatives and true negatives.',t:[
+['Positive class','The outcome the model is trying to detect, such as “leaving”, “fraud” or “ill”. The other outcome is the negative class.'],
+['True positive (TP)','A case that is actually positive and is correctly predicted as positive.','Café: 4 customers were leaving and got an alarm'],
+['False positive (FP)','A case that is actually negative but is wrongly predicted as positive. Also called a Type I error.','Café: 1 happy customer got an alarm'],
+['False negative (FN)','A case that is actually positive but is wrongly predicted as negative. Also called a Type II error.','Café: 2 customers were leaving but got no alarm'],
+['True negative (TN)','A case that is actually negative and is correctly predicted as negative.','Café: 13 happy customers were left alone']]},
+'metrics-trap':{d:'<b>Accuracy</b> is the proportion of all predictions that are correct. The <b>accuracy trap</b>, also called the accuracy paradox, is the situation in which a model has high accuracy on imbalanced data but fails to detect the rare class.',t:[
+['Accuracy','The number of correct predictions divided by the total number of predictions.','Accuracy = (TP + TN) ÷ (TP + TN + FP + FN)'],
+['Imbalanced data','A dataset in which one class has far more examples than the other.'],
+['Majority class','The class with the most examples. The rarer one is the minority class.']]},
+'metrics-pr':{d:'<b>Precision</b> is the proportion of predicted positives that are actually positive. <b>Recall</b> is the proportion of actual positives that the model correctly identifies.',t:[
+['Precision','Of all the cases predicted as positive, the fraction that are truly positive. Also called positive predictive value.','Precision = TP ÷ (TP + FP). Café: 4 ÷ (4 + 1) = 80%'],
+['Recall','Of all the cases that are actually positive, the fraction the model found. Also called sensitivity or true positive rate.','Recall = TP ÷ (TP + FN). Café: 4 ÷ (4 + 2) = about 67%'],
+['Specificity','Of all the cases that are actually negative, the fraction correctly predicted as negative.','Specificity = TN ÷ (TN + FP). Café: 13 ÷ (13 + 1) = about 93%']]},
+'metrics-threshold':{d:'A <b>classification threshold</b> is the cut-off value used to convert a model’s predicted score or probability into a class. Cases scoring above it are predicted as positive, and the rest as negative.',t:[
+['Predicted probability','A number from 0 to 1 giving the model’s estimate of how likely a case is to be positive.'],
+['Precision–recall trade-off','The tendency for precision to rise and recall to fall as the threshold is raised, and the reverse as it is lowered.'],
+['Threshold','The cut-off that separates positive from negative predictions. Many tools use 0.5 by default.']]},
+'metrics-f1':{d:'The <b>F1 score</b> is the harmonic mean of precision and recall. It ranges from 0 to 1, and it is high only when both precision and recall are high.',t:[
+['F1 score','A single measure that balances precision and recall equally.','F1 = 2 × (precision × recall) ÷ (precision + recall). Café: about 73%'],
+['Harmonic mean','A type of average that is pulled towards the smaller of the values.'],
+['Arithmetic mean','The ordinary average: the sum of the values divided by how many there are.']]},
+'metrics-splits':{d:'<b>Data splitting</b> is the practice of dividing a dataset into separate parts for training a model, tuning it and evaluating it, so that its performance is measured on data it has not seen.',t:[
+['Training set','The part of the data used to fit the model, that is, to learn the patterns.'],
+['Validation set','The part of the data used to compare models and tune their settings during development.'],
+['Test set','The part of the data kept aside and used once, at the end, to give an unbiased estimate of performance on new data.'],
+['Hyperparameter','A setting chosen before training rather than learned from the data, such as the depth of a tree.'],
+['Data leakage','The use of information during training that would not be available at prediction time, which makes evaluation results misleadingly good.'],
+['Cross-validation','A method that splits the data into several parts and repeats training and validation, using a different part for validation each time.']]},
+'metrics-kpi':{d:'A <b>key performance indicator (KPI)</b> is a measurable value that shows how effectively an organisation is achieving an important business objective. A <b>model metric</b> measures only how well a model predicts.',t:[
+['KPI','Key performance indicator: a measurable value used to track progress towards a business goal.'],
+['Model metric','A measure of prediction quality, such as accuracy, precision, recall or F1.'],
+['Customer churn','The loss of customers over a period of time.'],
+['Churn rate','The percentage of customers who stop using a business in a given period.','Churn rate = customers lost ÷ customers at the start'],
+['Retention rate','The percentage of existing customers who stay with a business over a given period.'],
+['Vanity metric','A figure that looks impressive but does not reflect real progress or support a decision.']]},
+'pandas-df':{d:'A <b>DataFrame</b> is a two-dimensional, labelled data structure in Pandas, made of rows and columns, in which different columns can hold different types of data. The <b>axis</b> is the direction along which an operation is applied.',t:[
+['Pandas','An open-source Python library for working with and analysing tabular data.'],
+['Series','A one-dimensional labelled array in Pandas. Each column of a DataFrame is a Series.'],
+['Index','The labels that identify the rows of a DataFrame or Series.'],
+['axis=0','Applies the operation down the rows, giving one result per column.'],
+['axis=1','Applies the operation across the columns, giving one result per row.']]},
+'pandas-missing':{d:'A <b>missing value</b> is a data entry for which no value is recorded. Pandas usually shows it as NaN. It can be handled by <b>deletion</b>, which removes the affected rows or columns, or by <b>imputation</b>, which replaces it with an estimated value.',t:[
+['NaN','“Not a Number”: the marker Pandas commonly uses for a missing value.'],
+['Imputation','The process of replacing missing values with estimated ones, such as the mean, median or mode.'],
+['Deletion','Removing the rows or columns that contain missing values.'],
+['Mean','The sum of all values divided by the number of values.'],
+['Median','The middle value when the data is sorted. With an even number of values, it is the mean of the two middle ones.'],
+['Mode','The value that occurs most often. It can be used for categories as well as numbers.']]},
+'pandas-dup':{d:'A <b>duplicate</b> is a record that appears more than once in a dataset. <b>Deduplication</b> is the process of finding and removing such records, based on all columns or on selected key columns.',t:[
+['Exact duplicate','A row whose values are identical to another row in every column.'],
+['Partial duplicate','A row that refers to the same real thing as another row but differs in some columns, for example in spelling.'],
+['Unique identifier','A column whose value is different for every record, such as an order ID.'],
+['Standardisation of text','Converting text to one consistent format, such as the same letter case with no extra spaces.']]},
+'pandas-outlier':{d:'An <b>outlier</b> is a data point that differs greatly from the other observations. It may come from an error, from natural variation or from a genuinely unusual event.',t:[
+['Quartiles','The three values that divide sorted data into four equal parts. Q1 is the 25% point, Q2 the median and Q3 the 75% point.'],
+['Interquartile range (IQR)','The spread of the middle half of the data.','IQR = Q3 − Q1. Café: 150 − 110 = 40'],
+['IQR rule','A rule that flags a value as an outlier if it lies more than 1.5 × IQR below Q1 or above Q3.','Café limits: 50 and 210'],
+['Robust statistic','A measure that is not much affected by extreme values. The median is robust and the mean is not.']]},
+'pandas-merge':{d:'<b>merge()</b> is a Pandas function that combines two DataFrames into one by matching the values in one or more common columns, called keys. It works like a join in SQL.',t:[
+['Key column','The column used to match rows between two tables, given with on.'],
+['Left merge','Keeps all rows of the left DataFrame and adds matching data from the right. Unmatched values become NaN.'],
+['Inner merge','Keeps only the rows whose keys appear in both DataFrames. This is the default in merge().'],
+['Outer merge','Keeps all rows from both DataFrames and fills the gaps with NaN.']]},
+'pandas-groupby':{d:'<b>groupby()</b> is a Pandas method that splits a DataFrame into groups based on the values of one or more columns, so that a function can be applied to each group and the results combined. This is known as the split–apply–combine strategy.',t:[
+['Split','Dividing the rows into groups according to the values of the grouping column.'],
+['Apply','Running a function, such as a sum or a mean, separately on each group.'],
+['Combine','Putting the results of all the groups together into one output.'],
+['Aggregation','Reducing many values to a single summary value, such as a total or an average.']]},
+'pandas-transform':{d:'<b>transform()</b> is a Pandas method that applies a function to each group and returns a result with the same number of rows as the original data. An <b>aggregation</b>, in contrast, returns one row per group.',t:[
+['transform()','Returns group-wise results aligned with the original rows, so they can be added as a new column.'],
+['agg()','Returns one summary value per group for each function used. Several functions can be applied at once.'],
+['Group-wise operation','A calculation carried out separately within each group.']]}};
+/* formal wording for glossary words that are not in a "Terms to know" list */
+const MORE={'GROUP BY':'An SQL clause that collects rows with the same values into groups, so that aggregates can be calculated for each group.','Key':'A column, or set of columns, used to identify rows or to match rows between tables.',
+'Decision tree':'A supervised model that predicts by splitting data repeatedly using questions about its features.','Random forest':'An ensemble of decision trees trained on random samples of rows and features, whose predictions are combined by voting or averaging.','Overfitting':'When a model learns the noise of the training data so closely that it performs poorly on new data.','Underfitting':'When a model is too simple to capture the underlying pattern, so it performs poorly even on training data.','Supervised learning':'Training a model on labelled data so that it can predict the output for new inputs.','Unsupervised learning':'Finding patterns or structure in data that has no labels.','Training':'The process of adjusting a model’s internal values using data, so that its errors become as small as possible.',
+'Confusion matrix':'A table that compares a classification model’s predicted classes with the actual classes.',
+'Axis':'The direction along which a DataFrame operation is applied.','DataFrame':'A two-dimensional, labelled Pandas data structure made of rows and columns.','Duplicate':'A record that appears more than once in a dataset.','Outlier':'A data point that differs greatly from the other observations.','groupby()':'A Pandas method that splits data into groups by the values of one or more columns, so that a function can be applied to each group.','merge()':'A Pandas function that combines two DataFrames by matching the values in common key columns.','drop_duplicates()':'A Pandas method that returns the data with duplicate rows removed.','dropna()':'A Pandas method that removes rows, or columns, containing missing values.','fillna()':'A Pandas method that replaces missing values with a given value.','isna()':'A Pandas method that returns True for each missing value and False otherwise.','subset':'A parameter that limits an operation, such as drop_duplicates(), to the chosen columns.'};
+/* old short names that now live under their formal name */
+const SAME={leaf:'leaf node',baseline:'baseline model','fences (iqr rule)':'iqr rule'};
+/* the glossary gets every term: the formal definition first, then the simple wording where we have one */
+TABS.forEach(tab=>{const m=new Map(tab.gloss.map(([n,easy,to])=>[SAME[n.toLowerCase()]||n.toLowerCase(),{n,d:MORE[n],easy,to}]));
+ tab.topics.forEach(p=>{p.def=DEF[p.id].d;p.terms=DEF[p.id].t;
+  p.terms.forEach(([n,d,x])=>{const k=n.replace(/ \((TP|FP|FN|TN)\)$/,'').toLowerCase(),e=m.get(k);m.set(k,{n,d,x,easy:e?.easy,to:e?.to||p.id})})});tab.gloss=[...m.values()]});
 /* ================= player ================= */
 const NS='http://www.w3.org/2000/svg',el=(t,p)=>{const e=document.createElementNS(NS,t);p&&p.append(e);return e};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -768,14 +947,15 @@ const figure=t=>`<figure><div class="fh"><div class="vs" role="group" aria-label
 <div class="ctl"><button class="btn main" type="button" data-b="play">Play all</button><button class="btn" type="button" data-b="prev">Back</button><button class="btn" type="button" data-b="next">Next</button><button class="btn" type="button" data-b="again">Restart</button><input type="range" id="${t.id}-step" min="0" value="0" step="1" aria-label="Step"><span class="n"></span><select id="${t.id}-speed" aria-label="Speed"><option value=".5">Slow</option><option value="1" selected>Normal</option><option value="1.75">Fast</option></select></div></figure>`;
 $('main').innerHTML=TABS.map(t=>`<div class="${t.id}" id="${t.id}" role="tabpanel" aria-labelledby="tab-${t.id}" hidden><div class="intro"><div class="wrap"><h2>${t.h}</h2><p>${t.lead}</p></div></div>
 <div class="wrap cols"><nav class="idx" aria-label="Index of ${t.name}"><ol>${t.topics.map(p=>`<li><a href="#${p.id}">${p.t}</a></li>`).join('')}<li class="end"><a href="#${t.id}-quiz">Quiz</a></li><li><a href="#${t.id}-revise">Quick revision</a></li><li><a href="#${t.id}-glossary">Glossary</a></li></ol></nav><div>
-${t.topics.map(p=>`<section class="top" id="${p.id}"><h2>${p.t}</h2><div class="like"><h3>Picture this</h3><p>${p.like}</p></div>${figure(p)}${p.pick?'<div class="pick"></div>':''}
+${t.topics.map(p=>`<section class="top" id="${p.id}"><h2>${p.t}</h2><div class="def"><h3>Definition</h3><p>${p.def}</p></div><div class="like"><h3>Picture this</h3><p>${p.like}</p></div>${figure(p)}${p.pick?'<div class="pick"></div>':''}
+<div class="terms"><h3>Terms to know</h3><dl>${p.terms.map(([n,d,x])=>`<div><dt>${n}</dt><dd>${d}${x?`<span class="fx">${x}</span>`:''}</dd></div>`).join('')}</dl></div>
 <div class="three"><div><h3>Why it works</h3><p>${p.why}</p></div><div><h3>Use it when</h3><p>${p.use}</p></div><div class="oops"><h3>Common mistake</h3><p>${p.oops}</p></div></div><h3>Quick check</h3><div class="ask"></div></section>`).join('')}
 <section class="top" id="${t.id}-quiz"><h2>Quiz</h2><p>${t.quiz.length} questions on this tab. Pick any number to open that question, or show them all together. The explanation appears when you choose the right answer or press Reveal answer.</p><div class="quiz"></div></section>
-<section class="top" id="${t.id}-revise"><h2>Quick revision</h2><p>The whole tab at a glance. Click any card to go back to that topic.</p><div class="rev">${t.topics.map(p=>`<a class="jump" href="#${p.id}"><h3>${p.t}</h3><p>${p.rev}</p><span>Go to topic</span></a>`).join('')}</div></section>
-<section id="${t.id}-glossary"><h2>Glossary</h2><p>Click a word to see it explained in its topic.</p><input class="find" id="${t.id}-find" type="search" placeholder="Search a word" aria-label="Search the glossary"><dl>${[...t.gloss].sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<div><dt><a class="jump" href="#${g[2]}">${g[0]}</a></dt><dd>${g[1]}</dd></div>`).join('')}</dl><p class="none" hidden>No word matches your search.</p></section>
+<section class="top" id="${t.id}-revise"><h2>Quick revision</h2><p>The whole tab at a glance. Each card has the definition and one line to remember. Click a card to go back to that topic.</p><div class="rev">${t.topics.map(p=>`<a class="jump" href="#${p.id}"><h3>${p.t}</h3><p>${p.def}</p><p class="rm"><b>Remember:</b> ${p.rev}</p><span>Go to topic</span></a>`).join('')}</div></section>
+<section id="${t.id}-glossary"><h2>Glossary</h2><p>Click a word to see it explained in its topic.</p><input class="find" id="${t.id}-find" type="search" placeholder="Search a word" aria-label="Search the glossary"><dl class="gl">${[...t.gloss].sort((a,b)=>a.n.localeCompare(b.n)).map(g=>`<div><dt><a class="jump" href="#${g.to}">${g.n}</a></dt><dd>${g.d||g.easy}${g.x?`<span class="fx">${g.x}</span>`:''}${g.d&&g.easy?`<span class="ez">In simple words: ${g.easy}</span>`:''}</dd></div>`).join('')}</dl><p class="none" hidden>No word matches your search.</p></section>
 </div></div></div>`).join('');
 TABS.forEach(t=>{t.topics.forEach(p=>{const s=document.getElementById(p.id);mount($('figure',s),p);ask($(':scope>.ask',s),...p.ask);if(p.pick)chooser($('.pick',s))});const r=document.getElementById(t.id);quiz($('.quiz',r),t);
- $('.find',r).oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;$$('dl div',r).forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);n+=!d.hidden});$('.none',r).hidden=n>0}});
+ $('.find',r).oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;$$('.gl div',r).forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);n+=!d.hidden});$('.none',r).hidden=n>0}});
 /* navigation: #sql opens a tab, #sql-joins opens a topic */
 let cur='',spot=null;const back=$('#back');
 function go(id,smooth){const e=document.getElementById(id),t=TABS.find(t=>id===t.id||id.startsWith(t.id+'-'))||TABS[0],changed=cur!==t.id;
