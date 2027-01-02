@@ -4,6 +4,6 @@ An animated, beginner-friendly website for learning data analysis through analog
 
 **Open it here:** https://shrijankumar1-maker.github.io/data-cafe/
 
-Four tabs: SQL for analysis, ML models, model and business metrics, and data cleaning with Pandas. Each ends with a quiz, a quick revision sheet and a clickable glossary.
+Five tabs: SQL for analysis, ML basics (including ensembles, bagging and boosting), ML models, model and business metrics, and data cleaning with Pandas. Each ends with a quiz, a quick revision sheet and a clickable glossary.
 
 The whole site is one file, `index.html`. Download it and open it in any browser to use it offline.
